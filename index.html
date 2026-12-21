@@ -130,6 +130,75 @@
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 22px 0 40px; text-align: center; }
   .sleep-note { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); text-align: center; }
   .sleep-note.show { display: block; }
+
+  /* ================= Animationen ================= */
+  .reveal { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.up { transform: translateY(-28px) scale(.98); }
+  h2.reveal { transform: translateX(-24px); }
+  h2.reveal.in { transform: none; }
+
+  /* Häuser-Effekte: je höher die Stufe, desto mehr Show */
+  .hx { position: relative; display: grid; place-items: center; isolation: isolate; }
+  .hx img { position: relative; z-index: 2; }
+  .hx::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; z-index: 0; opacity: 0; }
+  .hx .sp { position: absolute; z-index: 3; width: 7px; height: 7px; pointer-events: none; opacity: 0;
+    background: radial-gradient(circle, #fff 0 30%, var(--sc, #ffe27a) 31% 60%, transparent 62%); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.4) rotate(90deg); } }
+  .hx.t1 img { animation: float 5s ease-in-out infinite; }
+  .hx.t2 img { animation: float 4.5s ease-in-out infinite; }
+  .hx.t2::before { opacity: .55; background: radial-gradient(circle, var(--gc) 0%, transparent 65%); filter: blur(10px); animation: glow 3.2s ease-in-out infinite; }
+  .hx.t3 img { animation: float 4s ease-in-out infinite; }
+  .hx.t3::before { opacity: .8; background: radial-gradient(circle, var(--gc) 0%, transparent 68%); filter: blur(12px); animation: glow 2.6s ease-in-out infinite; }
+  .hx.t4 img { animation: float 3.6s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(255,210,74,.55)); }
+  .hx.t4::before { opacity: .85; inset: -4%; background: conic-gradient(from 0deg, rgba(255,210,74,.0), rgba(255,210,74,.55), rgba(255,140,40,.0), rgba(255,240,150,.5), rgba(255,210,74,0));
+    filter: blur(14px); animation: spinGlow 7s linear infinite; }
+  .hx.t5 img { animation: float 3.4s ease-in-out infinite; filter: drop-shadow(0 0 12px rgba(199,125,255,.7)); }
+  .hx.t5::before { opacity: .9; inset: -6%; background: conic-gradient(from 0deg, rgba(199,125,255,0), rgba(199,125,255,.65), rgba(90,176,255,.0), rgba(255,140,255,.55), rgba(199,125,255,0));
+    filter: blur(16px); animation: spinGlow 5s linear infinite; }
+  .hx.t5 .sp { --sc: #e7c6ff; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  @keyframes glow { 50% { transform: scale(1.12); opacity: .35; } }
+  @keyframes spinGlow { to { transform: rotate(360deg); } }
+  .lv .hx { width: 54px; height: 54px; flex: none; }
+  .lv .hx img { width: 54px; height: 54px; object-fit: contain; }
+  .lv.t3, .lv.t4 { background: linear-gradient(135deg, rgba(255,210,74,.06), var(--panel) 60%); }
+  .lv.t4 { border-color: rgba(255,210,74,.45); }
+  .lv.t3::after, .lv.t4::after, .lv.t5::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); background-size: 250% 100%; animation: sheen 4.5s ease-in-out infinite; }
+  .lv.t4::after { animation-duration: 3.2s; background-image: linear-gradient(105deg, transparent 40%, rgba(255,230,150,.16) 50%, transparent 60%); }
+  .lv.t5::after { animation-duration: 3s; background-image: linear-gradient(105deg, transparent 40%, rgba(220,170,255,.18) 50%, transparent 60%); }
+  @keyframes sheen { 0%, 40% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+  .lv { position: relative; overflow: hidden; }
+
+  /* Rizzler Rüdiger am Rand */
+  .rudi { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse; }
+  .rudi-av { width: 104px; flex: none; text-align: center; cursor: pointer; }
+  .rudi-pic { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(255,176,0,.18), 0 10px 24px rgba(0,0,0,.5); animation: rbob 3.4s ease-in-out infinite; background: #8fb9de; }
+  .rudi-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.28) translateY(6%); }
+  .rudi-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%);
+    background-size: 300% 100%; animation: sheen 5s ease-in-out infinite; mix-blend-mode: screen; }
+  .rudi.talk .rudi-pic { animation: rtalk .35s ease-in-out infinite; }
+  @keyframes rbob { 50% { transform: translateY(-5px) rotate(-2deg); } }
+  @keyframes rtalk { 50% { transform: translateY(-3px) rotate(2deg) scale(1.03); } }
+  .rudi-tag { margin-top: 6px; font-size: 11px; line-height: 1.2; font-weight: 800; letter-spacing: .03em; color: #1a1200;
+    background: linear-gradient(90deg, #ffd24a, #ff9a3d); border-radius: 8px; padding: 4px 6px; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
+  .rudi-tag small { display: block; font-weight: 600; font-size: 9.5px; letter-spacing: .08em; opacity: .8; }
+  .rudi-bub { max-width: 260px; background: #fff; color: #161a22; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14.5px; line-height: 1.35;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); margin-bottom: 44px; position: relative; transform-origin: 100% 100%; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
+  .rudi-bub.hide { transform: scale(.6); opacity: 0; pointer-events: none; }
+  .rudi-bub b { color: #b36b00; }
+  .rudi-x { position: absolute; top: -8px; left: -8px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #2a3242; color: #fff; font-size: 13px; cursor: pointer; line-height: 22px; padding: 0; }
+  .rudi-hint { display: block; margin-top: 4px; font-size: 11.5px; color: #6b7280; }
+  @media (max-width: 760px) {
+    .rudi { right: 10px; bottom: 10px; }
+    .rudi-av { width: 92px; } .rudi-pic { width: 66px; height: 66px; } .rudi-tag { font-size: 9.5px; padding: 3px 4px; } .rudi-tag small { font-size: 7.5px; letter-spacing: .04em; }
+    .rudi-bub { max-width: 210px; font-size: 13.5px; margin-bottom: 36px; }
+  }
+  footer { padding-bottom: 150px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
@@ -205,12 +274,20 @@
   </section>
 </main>
 
+<div class="rudi" id="rudi">
+  <div class="rudi-av" id="rudiAv" title="Rizzler Rüdiger">
+    <div class="rudi-pic"><img src="ruediger.webp" alt="Rizzler Rüdiger"></div>
+    <div class="rudi-tag">Rizzler Rüdiger<small>KI-BÜRGERMEISTER</small></div>
+  </div>
+  <div class="rudi-bub hide" id="rudiBub"><button class="rudi-x" id="rudiX" aria-label="Sprechblase schließen">×</button><span id="rudiTxt"></span><span class="rudi-hint">Tipp auf mich für mehr</span></div>
+</div>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="modal-box">
     <button class="mx" id="mx" aria-label="Schließen">×</button>
     <div class="meta" id="mStep"></div>
     <h3 id="mTitle"></h3>
-    <img id="mImg" alt="">
+    <div id="mImgWrap" class="hx"><img id="mImg" alt=""></div>
     <div class="meta" id="mXp"></div>
     <div class="need" id="mNeed"></div>
     <div class="nav"><button class="btn ghost" id="mPrev">← Vorherige</button><button class="btn ghost" id="mNext">Nächste →</button></div>
@@ -281,6 +358,19 @@
 
   // Bilder der Häuser: houses/lv1.webp … lv31.webp, houses/vip1.webp … vip5.webp
   const imgOf = (h) => h.vip > 0 ? `houses/vip${h.vip}.webp` : `houses/lv${h.lv}.webp`;
+  // Stufe -> Effekt-Klasse: günstige Häuser schlicht, teure mit immer mehr Glanz
+  const tierOf = (lv, vip) => vip > 0 ? 5 : lv >= 28 ? 4 : lv >= 21 ? 3 : lv >= 13 ? 2 : lv >= 6 ? 1 : 0;
+  const colorOf = (lv, vip) => vip > 0 ? "#c77dff" : ((data.levels.find((l) => l.lv === lv) || {}).c || "#ffb000");
+  function hx(src, lv, vip, cls = "", attrs = "") {
+    const t = tierOf(lv, vip);
+    let sp = "";
+    const n = t >= 5 ? 6 : t >= 4 ? 5 : t >= 3 ? 3 : 0;
+    for (let i = 0; i < n; i++) {
+      const x = 8 + ((i * 37) % 84), y = 6 + ((i * 53) % 80);
+      sp += `<i class="sp" style="left:${x}%;top:${y}%;animation-delay:-${(i * 0.7).toFixed(1)}s"></i>`;
+    }
+    return `<div class="hx t${t} ${cls}" style="--gc:${colorOf(lv, vip)}">${sp}<img src="${src}" alt="" ${attrs}></div>`;
+  }
   // alle Stufen als eine Liste (31 Häuser + 5 VIP) für das Großbild
   function steps() {
     return [...data.levels.map((l) => ({ key: "lv" + l.lv, img: `houses/lv${l.lv}.webp`, name: l.h, xp: l.xp, step: `Stufe ${l.lv} von ${data.levels.length}`, lv: l.lv, vip: 0 })),
@@ -298,6 +388,12 @@
     $("mStep").textContent = st.step;
     $("mTitle").textContent = st.name;
     $("mImg").src = st.img; $("mImg").alt = st.name;
+    const mw = $("mImgWrap"), t = tierOf(st.lv, st.vip);
+    mw.className = "hx t" + t; mw.style.setProperty("--gc", colorOf(st.lv, st.vip));
+    mw.querySelectorAll(".sp").forEach((e) => e.remove());
+    const n = t >= 5 ? 8 : t >= 4 ? 6 : t >= 3 ? 4 : 0;
+    for (let i = 0; i < n; i++) { const e = document.createElement("i"); e.className = "sp";
+      e.style.cssText = `left:${8 + ((i * 37) % 84)}%;top:${6 + ((i * 53) % 80)}%;animation-delay:-${(i * 0.6).toFixed(1)}s`; mw.prepend(e); }
     $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug (folgen, 50 Likes oder 5 Nachrichten)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
     const mine = me ? rankOf(me) : null;
     let need = "";
@@ -324,13 +420,14 @@
     const best = data.houses.reduce((a, h) => (!a || (h.vip > a.vip) || (h.vip === a.vip && h.lv > a.lv) || (h.vip === a.vip && h.lv === a.lv && h.xp > a.xp) ? h : a), null);
     const sb = $("showBiggest");
     if (best) {
-      sb.innerHTML = `<div class="lbl">🏆 Größtes Haus der Stadt</div><div class="ttl">${esc(best.h)}</div><div class="sub">gehört @${esc(best.n)} · ${fmt(best.xp)} XP</div><img src="${imgOf(best)}" alt="${esc(best.h)}" loading="lazy">`;
+      const html = `<div class="lbl">🏆 Größtes Haus der Stadt</div><div class="ttl">${esc(best.h)}</div><div class="sub">gehört @${esc(best.n)} · ${fmt(best.xp)} XP</div>${hx(imgOf(best), best.lv, best.vip, "", 'loading="lazy"')}`;
+      if (sb.dataset.h !== html) { sb.dataset.h = html; sb.innerHTML = html; }
       sb.onclick = () => openStep(best.vip ? "vip" + best.vip : "lv" + best.lv);
     } else sb.innerHTML = `<div class="lbl">🏆 Größtes Haus der Stadt</div><div class="ttl">Noch frei!</div><div class="sub">Sei der Erste in Sigmahausen.</div>`;
     const top = data.vip.length ? data.vip[data.vip.length - 1] : null;
     const sg = $("showGoal");
     if (top) {
-      sg.innerHTML = `<div class="lbl">💎 Das größte Ziel</div><div class="ttl">${esc(top.h)}</div><div class="sub">VIP-Stufe ${top.v} · ab ${fmt(top.xp)} XP</div><img src="houses/vip${top.v}.webp" alt="${esc(top.h)}" loading="lazy">`;
+      if (!sg.dataset.h) sg.dataset.h = sg.innerHTML = `<div class="lbl">💎 Das größte Ziel</div><div class="ttl">${esc(top.h)}</div><div class="sub">VIP-Stufe ${top.v} · ab ${fmt(top.xp)} XP</div>${hx(`houses/vip${top.v}.webp`, data.levels.length, top.v, "", 'loading="lazy"')}`;
       sg.onclick = () => openStep("vip" + top.v);
     }
   }
@@ -382,7 +479,7 @@
           ${h.vip ? `<span class="chip vip">💎 VIP ${h.vip}</span>` : `<span class="chip">Stufe ${h.lv} von ${data.levels.length}</span>`}
           ${h.vice ? '<span class="chip gold">👑 Vizebürgermeister</span>' : ""}</div></div>
         <div class="me-actions">${saved ? '<button class="btn ghost" id="forget">Vergessen</button>' : '<button class="btn ghost" id="save">⭐ Merken</button>'}</div>
-      </div>${bar}</div><img class="me-img" id="meImg" src="${imgOf(h)}" alt="${esc(h.h)}"></div>`;
+      </div>${bar}</div>${hx(imgOf(h), h.lv, h.vip, "", 'class="me-img" id="meImg"')}</div>`;
     $("meImg").onclick = () => openStep(h.vip ? "vip" + h.vip : "lv" + h.lv);
     requestAnimationFrame(() => box.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w)));
     const sv = $("save"), fg = $("forget");
@@ -405,7 +502,7 @@
       const p = Math.min(100, (c.likes / c.likesPer) * 100);
       html += `<div class="stat"><span>☢️ Atombombe</span><b>${fmt(c.likes)}<small style="font-size:14px;color:var(--muted)"> / ${fmt(c.likesPer)}</small></b><div class="mini"><i style="width:${p}%"></i></div></div>`;
     }
-    $("stats").innerHTML = html;
+    if ($("stats").dataset.h !== html) { $("stats").dataset.h = html; $("stats").innerHTML = html; }
   }
 
   function renderRank() {
@@ -433,12 +530,15 @@
   function renderLevels() {
     if (!data) return;
     const mine = me ? rankOf(me) : null;
-    const lv = data.levels.map((l) => `<div class="lv ${mine && !mine.h.vip && mine.h.lv === l.lv ? "mine" : ""}" data-k="lv${l.lv}"><img src="houses/lv${l.lv}.webp" alt="" loading="lazy">
+    const lv = data.levels.map((l) => `<div class="lv reveal t${tierOf(l.lv, 0)} ${mine && !mine.h.vip && mine.h.lv === l.lv ? "mine" : ""}" style="--d:${((l.lv - 1) % 4) * 0.06}s" data-k="lv${l.lv}">${hx(`houses/lv${l.lv}.webp`, l.lv, 0, "", 'loading="lazy"')}
       <div class="t"><b>${l.lv} · ${esc(l.h)}</b><span>${l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP"}</span></div></div>`).join("");
-    const vip = data.vip.map((v) => `<div class="lv vip ${mine && mine.h.vip === v.v ? "mine" : ""}" data-k="vip${v.v}"><img src="houses/vip${v.v}.webp" alt="" loading="lazy">
+    const vip = data.vip.map((v) => `<div class="lv vip reveal t5 ${mine && mine.h.vip === v.v ? "mine" : ""}" style="--d:${((v.v - 1) % 4) * 0.06}s" data-k="vip${v.v}">${hx(`houses/vip${v.v}.webp`, data.levels.length, v.v, "", 'loading="lazy"')}
       <div class="t"><b>V${v.v} · ${esc(v.h)}</b><span>ab ${fmt(v.xp)} XP · VIP-Welt</span></div></div>`).join("");
+    if ($("levels").dataset.h === lv + vip) return;
+    $("levels").dataset.h = lv + vip;
     $("levels").innerHTML = lv + vip;
     $("levels").querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => openStep(el.dataset.k)));
+    watchReveal($("levels"));
   }
 
   function renderStatus() {
@@ -453,6 +553,8 @@
   function render() {
     if (!data || !Array.isArray(data.houses)) return;
     renderStatus(); renderStats(); renderShowcase(); renderRank(); renderFeed(); renderLevels();
+    watchReveal(document);
+    if (!rudiStarted) { rudiStarted = true; setTimeout(rudiNext, 1800); }
     const q = $("q").value.trim();
     if (q) renderMe(q); else if (me) { $("q").value = me; renderMe(me); }
   }
@@ -483,6 +585,74 @@
   $("form").addEventListener("submit", (e) => { e.preventDefault(); $("suggest").style.display = "none"; if (data) renderMe($("q").value.trim().replace(/^@/, "")); });
   $("filter").addEventListener("input", renderRank);
   $("more").onclick = () => { showAll = !showAll; renderRank(); };
+
+  // ---------- Einblenden beim Scrollen (runter und hoch) ----------
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (e.isIntersecting) { e.target.classList.add("in"); e.target.classList.remove("up"); }
+      else { e.target.classList.remove("in"); e.target.classList.toggle("up", e.boundingClientRect.top < 0); }
+    }
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+  let revealReady = false;
+  setTimeout(() => (revealReady = true), 2500);
+  function watchReveal(root) {
+    const sel = "main section h2, .stat, .showcase, .how .card, .grid2 > div > .card, .lv";
+    root.querySelectorAll(sel).forEach((el, i) => {
+      if (el.dataset.rv) return;
+      el.dataset.rv = 1;
+      el.classList.add("reveal");
+      // später neu gezeichnete Kacheln (Daten-Update) nicht nochmal einfliegen lassen, wenn sie schon sichtbar sind
+      if (revealReady) { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.classList.add("in"); }
+      if (!el.style.getPropertyValue("--d") && el.parentElement) {
+        const idx = [...el.parentElement.children].indexOf(el);
+        el.style.setProperty("--d", (Math.min(idx, 6) * 0.07) + "s");
+      }
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+
+  // ---------- Rizzler Rüdiger erzählt Tipps ----------
+  let rudiStarted = false, rudiI = 0, rudiTimer = null, typeT = null, rudiOff = false;
+  try { rudiOff = sessionStorage.getItem("rudi-off") === "1"; } catch (e) {}
+  function rudiLines() {
+    const L = ["Yo! Ich bin <b>Rizzler Rüdiger</b>, Bürgermeister von Sigmahausen. Such oben deinen TikTok-Namen!"];
+    if (data) {
+      const c = data.city || {}, top = data.houses[0];
+      if (top) L.push(`<b>@${esc(top.n)}</b> führt gerade mit <b>${fmt(top.xp)} XP</b>. Wer holt sich Platz 1?`);
+      if (c.likesPer) L.push(`Noch <b>${fmt(Math.max(0, c.likesPer - c.likes))} Likes</b> bis zur Atombombe – dann gibt's ein Gratis-Upgrade!`);
+      if (c.count != null) L.push(`Schon <b>${fmt(c.count)} Häuser</b> in Sigmahausen. Folg im LIVE und dein Zelt kommt dazu!`);
+      const mine = me ? rankOf(me) : null;
+      if (mine) { const nx = nextLevel(mine.h); L.push(nx ? `Hey <b>@${esc(mine.h.n)}</b>, dir fehlen nur noch <b>${fmt(Math.max(0, nx.to - mine.h.xp))} XP</b> bis zur ${esc(nx.name)}!` : `<b>@${esc(mine.h.n)}</b>, du hast das größte Haus! Absolutes Sigma-Verhalten.`); }
+    }
+    L.push("Alle 10 Minuten gibt's ein <b>Kart-Rennen</b>. Schreib <b>rennen</b> in den Chat!");
+    L.push("Tipp unten auf ein Haus, dann siehst du es in groß. Die teuren glänzen extra!");
+    L.push("Ganz oben wartet die <b>VIP-Welt</b>. Der Galaxie-Thron ist pure Aura.");
+    return L;
+  }
+  function rudiSay(html) {
+    const bub = $("rudiBub"), txt = $("rudiTxt"), box = $("rudi");
+    bub.classList.remove("hide"); box.classList.add("talk");
+    const plain = html.replace(/<[^>]+>/g, "");
+    let i = 0; clearInterval(typeT);
+    typeT = setInterval(() => {
+      i += 2;
+      if (i >= plain.length) { clearInterval(typeT); txt.innerHTML = html; box.classList.remove("talk"); return; }
+      txt.textContent = plain.slice(0, i);
+    }, 28);
+  }
+  function rudiNext() {
+    if (rudiOff) return;
+    const L = rudiLines();
+    rudiSay(L[rudiI++ % L.length]);
+    clearTimeout(rudiTimer);
+    // am Handy nicht dauerhaft über dem Inhalt: nach ein paar Sekunden ausblenden
+    if (matchMedia("(max-width: 760px)").matches) {
+      rudiTimer = setTimeout(() => { $("rudiBub").classList.add("hide"); rudiTimer = setTimeout(rudiNext, 22000); }, 7000);
+    } else rudiTimer = setTimeout(rudiNext, 9000);
+  }
+  $("rudiAv").onclick = () => { rudiOff = false; try { sessionStorage.removeItem("rudi-off"); } catch (e) {} rudiNext(); };
+  $("rudiX").onclick = (e) => { e.stopPropagation(); rudiOff = true; try { sessionStorage.setItem("rudi-off", "1"); } catch (e2) {}
+    clearTimeout(rudiTimer); clearInterval(typeT); $("rudiBub").classList.add("hide"); $("rudi").classList.remove("talk"); };
 
   load();
   setInterval(load, 90 * 1000);          // alle 90 s neu laden (GitHub erlaubt 60 Abrufe pro Stunde)
