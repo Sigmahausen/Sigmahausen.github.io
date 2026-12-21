@@ -93,14 +93,40 @@
   .how .card h3 { margin: 4px 0 6px; font-size: 17px; }
   .how .card p { margin: 0; color: var(--muted); font-size: 15px; }
   .how .em { font-size: 28px; }
-  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
   .lv { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
   .lv .n { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #10131a; flex: none; }
   .lv .t { flex: 1; min-width: 0; }
-  .lv .t b { display: block; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lv .t b { display: block; font-size: 15px; line-height: 1.25; }
   .lv .t span { font-size: 13px; color: var(--muted); }
   .lv.vip { border-color: rgba(199,125,255,.45); background: linear-gradient(135deg, rgba(199,125,255,.12), var(--panel)); }
   .lv.mine { outline: 2px solid var(--gold); }
+  .me-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: center; }
+  .me-img { width: 100%; max-height: 300px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); cursor: zoom-in; }
+  @media (max-width: 760px) { .me-grid { grid-template-columns: 1fr; } .me-img { max-height: 240px; } }
+  .show2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 760px) { .show2 { grid-template-columns: 1fr; } }
+  .showcase { position: relative; overflow: hidden; text-align: center; padding: 18px 18px 16px; cursor: pointer; }
+  .showcase::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 220px at 50% 60%, var(--glow, rgba(255,176,0,.18)), transparent 70%); pointer-events: none; }
+  .showcase img { position: relative; height: 300px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); transition: transform .3s; }
+  .showcase:hover img { transform: translateY(-4px) scale(1.02); }
+  .showcase .lbl { position: relative; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .showcase .ttl { position: relative; font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .showcase .sub { position: relative; color: var(--muted); font-size: 14px; }
+  .lv { cursor: pointer; transition: transform .15s, border-color .15s; }
+  .lv:hover { transform: translateY(-2px); border-color: var(--gold); }
+  .lv img { width: 54px; height: 54px; object-fit: contain; flex: none; }
+  .modal { position: fixed; inset: 0; background: rgba(5,7,12,.78); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; backdrop-filter: blur(4px); }
+  .modal.open { display: flex; animation: fade .2s; }
+  @keyframes fade { from { opacity: 0; } }
+  .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; width: min(560px, 100%); max-height: 94vh; overflow: auto; padding: 18px 18px 20px; position: relative; text-align: center; }
+  .modal-box img { width: 100%; max-height: 56vh; object-fit: contain; margin: 6px 0 4px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+  .modal-box h3 { margin: 4px 0 2px; font-size: 24px; }
+  .modal-box .meta { color: var(--muted); }
+  .modal-box .need { margin-top: 10px; font-weight: 700; color: var(--gold); }
+  .mx { position: absolute; top: 10px; right: 12px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; border-radius: 10px; font-size: 20px; cursor: pointer; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  .nav .btn.ghost { padding: 10px 16px; }
   footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 22px 0 40px; text-align: center; }
   .sleep-note { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); text-align: center; }
   .sleep-note.show { display: block; }
@@ -138,6 +164,14 @@
     <div class="stats" id="stats"></div>
   </section>
 
+  <section>
+    <h2>✨ Das kannst du erreichen</h2>
+    <div class="show2">
+      <div class="card showcase" id="showBiggest"></div>
+      <div class="card showcase" id="showGoal" style="--glow: rgba(199,125,255,.22)"></div>
+    </div>
+  </section>
+
   <section class="grid2">
     <div>
       <h2>🏆 Rangliste <small id="rankCount"></small></h2>
@@ -166,10 +200,22 @@
   </section>
 
   <section id="stufen">
-    <h2>🏠 Alle Hausstufen <small>31 Stufen + 5 VIP-Stufen</small></h2>
+    <h2>🏠 Alle Hausstufen <small>Tipp auf ein Haus, um es groß zu sehen</small></h2>
     <div class="levels" id="levels"></div>
   </section>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="mx" id="mx" aria-label="Schließen">×</button>
+    <div class="meta" id="mStep"></div>
+    <h3 id="mTitle"></h3>
+    <img id="mImg" alt="">
+    <div class="meta" id="mXp"></div>
+    <div class="need" id="mNeed"></div>
+    <div class="nav"><button class="btn ghost" id="mPrev">← Vorherige</button><button class="btn ghost" id="mNext">Nächste →</button></div>
+  </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -233,6 +279,62 @@
     }
   }
 
+  // Bilder der Häuser: houses/lv1.webp … lv31.webp, houses/vip1.webp … vip5.webp
+  const imgOf = (h) => h.vip > 0 ? `houses/vip${h.vip}.webp` : `houses/lv${h.lv}.webp`;
+  // alle Stufen als eine Liste (31 Häuser + 5 VIP) für das Großbild
+  function steps() {
+    return [...data.levels.map((l) => ({ key: "lv" + l.lv, img: `houses/lv${l.lv}.webp`, name: l.h, xp: l.xp, step: `Stufe ${l.lv} von ${data.levels.length}`, lv: l.lv, vip: 0 })),
+      ...data.vip.map((v) => ({ key: "vip" + v.v, img: `houses/vip${v.v}.webp`, name: v.h, xp: v.xp, step: `💎 VIP-Stufe ${v.v} von ${data.vip.length}`, lv: data.levels.length, vip: v.v }))];
+  }
+  let mIdx = 0;
+  function openStep(key) {
+    const all = steps();
+    mIdx = Math.max(0, all.findIndex((x) => x.key === key));
+    showStep();
+    $("modal").classList.add("open");
+  }
+  function showStep() {
+    const all = steps(), st = all[mIdx];
+    $("mStep").textContent = st.step;
+    $("mTitle").textContent = st.name;
+    $("mImg").src = st.img; $("mImg").alt = st.name;
+    $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug (folgen, 50 Likes oder 5 Nachrichten)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
+    const mine = me ? rankOf(me) : null;
+    let need = "";
+    if (mine) {
+      const reached = st.vip ? mine.h.vip >= st.vip : (mine.h.vip > 0 || mine.h.lv >= st.lv);
+      need = reached ? "✅ Hast du schon erreicht!" : `Dir fehlen noch ${fmt(Math.max(0, st.xp - mine.h.xp))} XP`;
+    }
+    $("mNeed").textContent = need;
+    $("mPrev").disabled = mIdx === 0; $("mNext").disabled = mIdx === all.length - 1;
+    $("mPrev").style.opacity = mIdx === 0 ? .4 : 1; $("mNext").style.opacity = mIdx === all.length - 1 ? .4 : 1;
+  }
+  $("mx").onclick = () => $("modal").classList.remove("open");
+  $("modal").onclick = (e) => { if (e.target.id === "modal") $("modal").classList.remove("open"); };
+  $("mPrev").onclick = () => { if (mIdx > 0) { mIdx--; showStep(); } };
+  $("mNext").onclick = () => { if (mIdx < steps().length - 1) { mIdx++; showStep(); } };
+  document.addEventListener("keydown", (e) => {
+    if (!$("modal").classList.contains("open")) return;
+    if (e.key === "Escape") $("modal").classList.remove("open");
+    if (e.key === "ArrowLeft") $("mPrev").onclick();
+    if (e.key === "ArrowRight") $("mNext").onclick();
+  });
+
+  function renderShowcase() {
+    const best = data.houses.reduce((a, h) => (!a || (h.vip > a.vip) || (h.vip === a.vip && h.lv > a.lv) || (h.vip === a.vip && h.lv === a.lv && h.xp > a.xp) ? h : a), null);
+    const sb = $("showBiggest");
+    if (best) {
+      sb.innerHTML = `<div class="lbl">🏆 Größtes Haus der Stadt</div><div class="ttl">${esc(best.h)}</div><div class="sub">gehört @${esc(best.n)} · ${fmt(best.xp)} XP</div><img src="${imgOf(best)}" alt="${esc(best.h)}" loading="lazy">`;
+      sb.onclick = () => openStep(best.vip ? "vip" + best.vip : "lv" + best.lv);
+    } else sb.innerHTML = `<div class="lbl">🏆 Größtes Haus der Stadt</div><div class="ttl">Noch frei!</div><div class="sub">Sei der Erste in Sigmahausen.</div>`;
+    const top = data.vip.length ? data.vip[data.vip.length - 1] : null;
+    const sg = $("showGoal");
+    if (top) {
+      sg.innerHTML = `<div class="lbl">💎 Das größte Ziel</div><div class="ttl">${esc(top.h)}</div><div class="sub">VIP-Stufe ${top.v} · ab ${fmt(top.xp)} XP</div><img src="houses/vip${top.v}.webp" alt="${esc(top.h)}" loading="lazy">`;
+      sg.onclick = () => openStep("vip" + top.v);
+    }
+  }
+
   function rankOf(name, loose) {
     const k = norm(name);
     if (!k) return null;
@@ -273,14 +375,15 @@
       bar = `<div class="bar"><i style="width:0" data-w="${p.toFixed(1)}%"></i></div>
         <div class="bar-text"><span>${fmt(h.xp)} XP</span><span>Noch <b>${fmt(Math.max(0, nx.to - h.xp))} XP</b> bis ${esc(nx.name)}</span></div>`;
     } else bar = `<div class="bar"><i style="width:0" data-w="100%"></i></div><div class="bar-text"><span>${fmt(h.xp)} XP</span><span>Höchste Stufe erreicht! 👑</span></div>`;
-    box.innerHTML = `<div class="me-head">
+    box.innerHTML = `<div class="me-grid"><div><div class="me-head">
         <div class="badge" style="background:${esc(h.c)};color:${textOn(h.c)}">${h.vip ? "V" + h.vip : h.lv}</div>
         <div><div class="me-name">@${esc(h.n)}</div><div class="me-house">${esc(h.h)}</div>
           <div class="chips"><span class="chip gold">Platz ${f.rank} von ${data.houses.length}</span>
           ${h.vip ? `<span class="chip vip">💎 VIP ${h.vip}</span>` : `<span class="chip">Stufe ${h.lv} von ${data.levels.length}</span>`}
           ${h.vice ? '<span class="chip gold">👑 Vizebürgermeister</span>' : ""}</div></div>
         <div class="me-actions">${saved ? '<button class="btn ghost" id="forget">Vergessen</button>' : '<button class="btn ghost" id="save">⭐ Merken</button>'}</div>
-      </div>${bar}`;
+      </div>${bar}</div><img class="me-img" id="meImg" src="${imgOf(h)}" alt="${esc(h.h)}"></div>`;
+    $("meImg").onclick = () => openStep(h.vip ? "vip" + h.vip : "lv" + h.lv);
     requestAnimationFrame(() => box.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w)));
     const sv = $("save"), fg = $("forget");
     if (sv) sv.onclick = () => { me = h.n; try { localStorage.setItem(LS, me); } catch (e) {} renderMe(h.n); renderLevels(); };
@@ -330,11 +433,12 @@
   function renderLevels() {
     if (!data) return;
     const mine = me ? rankOf(me) : null;
-    const lv = data.levels.map((l) => `<div class="lv ${mine && !mine.h.vip && mine.h.lv === l.lv ? "mine" : ""}"><div class="n" style="background:${esc(l.c)};color:${textOn(l.c)}">${l.lv}</div>
-      <div class="t"><b>${esc(l.h)}</b><span>${l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP"}</span></div></div>`).join("");
-    const vip = data.vip.map((v) => `<div class="lv vip ${mine && mine.h.vip === v.v ? "mine" : ""}"><div class="n" style="background:#c77dff;color:#fff">V${v.v}</div>
-      <div class="t"><b>${esc(v.h)}</b><span>ab ${fmt(v.xp)} XP · VIP-Welt</span></div></div>`).join("");
+    const lv = data.levels.map((l) => `<div class="lv ${mine && !mine.h.vip && mine.h.lv === l.lv ? "mine" : ""}" data-k="lv${l.lv}"><img src="houses/lv${l.lv}.webp" alt="" loading="lazy">
+      <div class="t"><b>${l.lv} · ${esc(l.h)}</b><span>${l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP"}</span></div></div>`).join("");
+    const vip = data.vip.map((v) => `<div class="lv vip ${mine && mine.h.vip === v.v ? "mine" : ""}" data-k="vip${v.v}"><img src="houses/vip${v.v}.webp" alt="" loading="lazy">
+      <div class="t"><b>V${v.v} · ${esc(v.h)}</b><span>ab ${fmt(v.xp)} XP · VIP-Welt</span></div></div>`).join("");
     $("levels").innerHTML = lv + vip;
+    $("levels").querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => openStep(el.dataset.k)));
   }
 
   function renderStatus() {
@@ -348,7 +452,7 @@
 
   function render() {
     if (!data || !Array.isArray(data.houses)) return;
-    renderStatus(); renderStats(); renderRank(); renderFeed(); renderLevels();
+    renderStatus(); renderStats(); renderShowcase(); renderRank(); renderFeed(); renderLevels();
     const q = $("q").value.trim();
     if (q) renderMe(q); else if (me) { $("q").value = me; renderMe(me); }
   }
