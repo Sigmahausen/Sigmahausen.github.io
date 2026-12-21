@@ -289,7 +289,7 @@
   <section>
     <h2>🎮 So machst du mit</h2>
     <div class="how">
-      <div class="card"><div class="em">⛺</div><h3>Eigenes Zelt</h3><p>Folg dem Kanal, gib im LIVE 50 Likes oder schreib 5 Nachrichten – dann zieht dein Zelt in die Stadt.</p></div>
+      <div class="card"><div class="em">⛺</div><h3>Eigenes Zelt</h3><p>Schreib im LIVE einfach <b>haus</b> in den Chat, folg dem Kanal oder gib 50 Likes – dann zieht dein Zelt in die Stadt.</p></div>
       <div class="card"><div class="em">🎁</div><h3>Haus vergrößern</h3><p>Jedes Geschenk bringt XP für dein Haus. Mit genug XP wird automatisch die nächste Stufe gebaut.</p></div>
       <div class="card"><div class="em">🏁</div><h3>Kart-Rennen</h3><p>Alle 10 Minuten startet ein Rennen. Schreib <b>rennen</b> in den Chat – der Sieger bekommt ein Gratis-Upgrade.</p></div>
       <div class="card"><div class="em">☢️</div><h3>Atombombe</h3><p>Bei jeweils 2.500 Likes fällt die Bombe – und ein aktiver Zuschauer gewinnt ein Gratis-Upgrade.</p></div>
@@ -425,7 +425,7 @@
     const n = t >= 5 ? 8 : t >= 4 ? 6 : t >= 3 ? 4 : 0;
     for (let i = 0; i < n; i++) { const e = document.createElement("i"); e.className = "sp";
       e.style.cssText = `left:${8 + ((i * 37) % 84)}%;top:${6 + ((i * 53) % 80)}%;animation-delay:-${(i * 0.6).toFixed(1)}s`; mw.prepend(e); }
-    $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug (folgen, 50 Likes oder 5 Nachrichten)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
+    $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug: schreib „haus“ in den Chat (oder folgen / 50 Likes)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
     const mine = me ? rankOf(me) : null;
     let need = "";
     if (mine) {
@@ -492,7 +492,7 @@
     const f = rankOf(name, true);
     box.classList.add("show");
     if (!f) {
-      box.innerHTML = `<div class="nf">😕 <b>@${esc(name)}</b> wohnt noch nicht in Sigmahausen. Komm in den LIVE, folg dem Kanal oder gib 50 Likes – dann bekommst du dein Zelt!</div>`;
+      box.innerHTML = `<div class="nf">😕 <b>@${esc(name)}</b> wohnt noch nicht in Sigmahausen. Komm in den LIVE und schreib einfach <b>haus</b> in den Chat – dann bekommst du dein Zelt!</div>`;
       return;
     }
     const h = f.h, nx = nextLevel(h);
@@ -651,7 +651,7 @@
       const c = data.city || {}, top = data.houses[0];
       if (top) L.push(`<b>@${esc(top.n)}</b> führt gerade mit <b>${fmt(top.xp)} XP</b>. Wer holt sich Platz 1?`);
       if (c.likesPer) L.push(`Noch <b>${fmt(Math.max(0, c.likesPer - c.likes))} Likes</b> bis zur Atombombe – dann gibt's ein Gratis-Upgrade!`);
-      if (c.count != null) L.push(`Schon <b>${fmt(c.count)} Häuser</b> in Sigmahausen. Folg im LIVE und dein Zelt kommt dazu!`);
+      if (c.count != null) L.push(`Schon <b>${fmt(c.count)} Häuser</b> in Sigmahausen. Schreib im LIVE <b>haus</b> in den Chat und dein Zelt kommt dazu!`);
       const mine = me ? rankOf(me) : null;
       if (mine) { const nx = nextLevel(mine.h); L.push(nx ? `Hey <b>@${esc(mine.h.n)}</b>, dir fehlen nur noch <b>${fmt(Math.max(0, nx.to - mine.h.xp))} XP</b> bis zur ${esc(nx.name)}!` : `<b>@${esc(mine.h.n)}</b>, du hast das größte Haus! Absolutes Sigma-Verhalten.`); }
     }
