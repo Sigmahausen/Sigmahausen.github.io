@@ -2,163 +2,351 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sigmahausen – Finde dein Haus</title>
 <meta name="description" content="Sigmahausen: die Minecraft-Stadt aus dem TikTok-LIVE. Such deinen Namen und sieh dein Haus, deine Stufe und deinen Platz.">
+<meta name="theme-color" content="#0b0e14">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 30 32 10l24 20v26H8z' fill='%23ffb000'/%3E%3Cpath d='M26 56V40h12v16' fill='%23141821'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0f1218; --panel: #171c26; --panel2: #1e2532; --line: #2a3242;
-    --text: #eef1f6; --muted: #98a2b3; --gold: #ffb000; --green: #4ade80; --purple: #c77dff; --red: #ff5a5f; --blue: #5ab0ff;
-    --r: 16px;
+    --bg: #0b0e14; --panel: rgba(23,28,38,.78); --panel-solid: #171c26; --panel2: #1e2532; --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --text: #eef1f6; --muted: #98a2b3; --gold: #ffb000; --orange: #ff7a00; --green: #4ade80; --purple: #c77dff; --red: #ff5a5f; --blue: #5ab0ff;
+    --r: 18px; --dock: 84px;
+    --spring: cubic-bezier(.3,1.45,.5,1); --ease: cubic-bezier(.2,.8,.2,1);
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: hidden; min-height: 100vh; }
   a { color: var(--gold); }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 18px; }
-  header { background: radial-gradient(1200px 400px at 50% -100px, rgba(255,176,0,.22), transparent 70%), linear-gradient(#141a26, var(--bg)); border-bottom: 1px solid var(--line); }
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0 0; flex-wrap: wrap; }
-  .logo { font-weight: 900; letter-spacing: .06em; font-size: 22px; display: flex; align-items: center; gap: 10px; }
-  .logo svg { width: 30px; height: 30px; }
-  .logo span { background: linear-gradient(90deg, #ffb000, #ff7a00 40%, #4ade80); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
-  .social { display: flex; gap: 8px; }
-  .social a { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: #fff; border: 0;
-    transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 6px 16px rgba(0,0,0,.35); }
-  .social a svg { width: 20px; height: 20px; }
-  .social a:hover { transform: translateY(-3px) scale(1.08); filter: brightness(1.12); }
+  button { font: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+
+  /* ================= Hintergrund ================= */
+  .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .bg::before { content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 44px 44px; mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 70%);
+    animation: gridMove 30s linear infinite; }
+  @keyframes gridMove { to { background-position: 0 44px, 44px 0; } }
+  .blob { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(90px); opacity: .28; }
+  .blob.b1 { background: #ff9a00; top: -35vmax; left: -15vmax; animation: drift1 24s ease-in-out infinite; }
+  .blob.b2 { background: #2fbf71; top: -30vmax; right: -25vmax; opacity: .2; animation: drift2 28s ease-in-out infinite; }
+  .blob.b3 { background: #8b5cf6; bottom: -40vmax; left: 20vmax; opacity: .16; animation: drift1 32s ease-in-out infinite reverse; }
+  @keyframes drift1 { 50% { transform: translate(12vmax, 8vmax) scale(1.1); } }
+  @keyframes drift2 { 50% { transform: translate(-10vmax, 12vmax) scale(.9); } }
+  .cube { position: absolute; bottom: -40px; width: var(--s); height: var(--s); left: var(--x); border-radius: 3px; background: var(--c); opacity: 0;
+    box-shadow: inset -3px -3px 0 rgba(0,0,0,.25), inset 3px 3px 0 rgba(255,255,255,.25); animation: rise var(--t) linear infinite; animation-delay: var(--dl); }
+  @keyframes rise { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: .5; } 90% { opacity: .35; } 100% { transform: translateY(-115vh) rotate(var(--rot)); opacity: 0; } }
+
+  /* ================= Kopfzeile ================= */
+  .topbar { position: sticky; top: 0; z-index: 30; background: rgba(11,14,20,.6); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border-bottom: 1px solid var(--line); transition: background .3s; }
+  .topbar.scrolled { background: rgba(11,14,20,.85); }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+  .logo { font-weight: 900; letter-spacing: .06em; font-size: 20px; display: flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+  .logo svg { width: 30px; height: 30px; animation: logoBob 4s ease-in-out infinite; }
+  @keyframes logoBob { 50% { transform: translateY(-2px) rotate(-4deg); } }
+  .logo span { background: linear-gradient(90deg, #ffb000, #ff7a00, #4ade80, #ffb000); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shift 6s linear infinite; }
+  @keyframes shift { to { background-position: 300% 0; } }
+  .right { display: flex; align-items: center; gap: 10px; }
+  .social { display: flex; gap: 7px; }
+  .social a { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; color: #fff;
+    transition: transform .25s var(--spring), box-shadow .2s, filter .2s; box-shadow: 0 6px 16px rgba(0,0,0,.35); animation: socPop 3.2s ease-in-out infinite; }
+  .social a svg { width: 18px; height: 18px; }
+  .social a:hover { transform: translateY(-3px) scale(1.12); filter: brightness(1.12); }
   .social a.tt { background: #000; box-shadow: -2px -1px 0 #25f4ee, 2px 1px 0 #fe2c55, 0 6px 16px rgba(0,0,0,.35); }
   .social a.tt svg { filter: drop-shadow(-1.2px -.8px 0 #25f4ee) drop-shadow(1.2px .8px 0 #fe2c55); }
-  .social a.tt:hover { box-shadow: -3px -2px 0 #25f4ee, 3px 2px 0 #fe2c55, 0 8px 22px rgba(254,44,85,.35); }
-  .social a.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-  .social a.ig:hover { box-shadow: 0 8px 22px rgba(214,36,159,.45); }
-  .social a.yt { background: #ff0033; }
-  .social a.yt:hover { box-shadow: 0 8px 22px rgba(255,0,51,.45); }
-  .social a { animation: socPop 2.8s ease-in-out infinite; }
-  .social a.ig { animation-delay: .25s; } .social a.yt { animation-delay: .5s; }
+  .social a.ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); animation-delay: .25s; }
+  .social a.yt { background: #ff0033; animation-delay: .5s; }
   @keyframes socPop { 0%, 80%, 100% { transform: none; } 88% { transform: translateY(-3px) scale(1.06); } }
-  @media (max-width: 760px) { .social a { width: 36px; height: 36px; } .social a svg { width: 18px; height: 18px; } }
-  .status { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 99px; }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
-  .dot.live { background: var(--green); box-shadow: 0 0 0 0 rgba(74,222,128,.6); animation: pulse 1.8s infinite; }
+  .status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); padding: 6px 12px; border-radius: 99px; white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.live { background: var(--green); animation: pulse 1.8s infinite; }
   .dot.sleep { background: #6b7280; }
-  @keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } 100% { box-shadow: 0 0 0 0 rgba(74,222,128,0); } }
-  .hero { padding: 34px 0 30px; text-align: center; }
-  .hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.15; margin: 0 0 10px; }
-  .hero p { color: var(--muted); margin: 0 auto 22px; max-width: 560px; }
-  .search { display: flex; gap: 8px; max-width: 560px; margin: 0 auto; position: relative; }
-  .search input { flex: 1; min-width: 0; font: inherit; font-size: 18px; padding: 14px 16px 14px 42px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); outline: none; }
-  .search input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255,176,0,.2); }
-  .search .at { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; pointer-events: none; }
-  .btn { flex: none; font: inherit; font-weight: 700; border: 0; border-radius: 14px; padding: 0 18px; background: var(--gold); color: #1a1200; cursor: pointer; }
-  .btn.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line); padding: 8px 14px; font-size: 14px; }
-  .suggest { position: absolute; top: 100%; left: 0; right: 84px; margin-top: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; z-index: 5; text-align: left; display: none; }
-  .suggest button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 10px 14px; background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; text-align: left; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(74,222,128,.6); } 70%, 100% { box-shadow: 0 0 0 9px rgba(74,222,128,0); } }
+  @media (max-width: 640px) { .status span { display: none; } .status { padding: 8px; } .logo { font-size: 17px; } .logo svg { width: 26px; height: 26px; } }
+
+  /* ================= Ansichten (Tabs) ================= */
+  main { padding: 0 0 calc(var(--dock) + 40px); }
+  .view { display: none; }
+  .view.on { display: block; animation: vIn .55s var(--ease); }
+  .view.on.fromL { animation-name: vInL; } .view.on.fromR { animation-name: vInR; }
+  @keyframes vIn { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes vInR { from { opacity: 0; transform: translateX(46px); } }
+  @keyframes vInL { from { opacity: 0; transform: translateX(-46px); } }
+  .vhead { padding: 34px 0 18px; display: flex; align-items: center; gap: 16px; }
+  .vhead .vi { width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; font-size: 30px; flex: none; position: relative;
+    background: linear-gradient(135deg, var(--a1, #ffb000), var(--a2, #ff7a00)); box-shadow: 0 10px 28px -6px var(--a1, #ffb000); animation: iconIn .7s var(--spring); }
+  .vhead .vi::after { content: ""; position: absolute; inset: -6px; border-radius: 22px; border: 2px solid var(--a1, #ffb000); opacity: .35; animation: ring 2.6s ease-out infinite; }
+  @keyframes ring { from { transform: scale(.85); opacity: .5; } to { transform: scale(1.25); opacity: 0; } }
+  @keyframes iconIn { from { transform: scale(.3) rotate(-30deg); opacity: 0; } }
+  .vhead h1 { margin: 0; font-size: clamp(26px, 4.5vw, 36px); line-height: 1.1; font-weight: 900; letter-spacing: -.01em; }
+  .vhead p { margin: 4px 0 0; color: var(--muted); }
+  h2 { font-size: 20px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; font-weight: 800; }
+  h2 small { font-size: 13px; color: var(--muted); font-weight: 500; }
+  h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line2), transparent); margin-left: 6px; }
+  section + section, .view > section, .block { margin-top: 34px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+  /* ================= Start: Hero ================= */
+  .hero { padding: 44px 0 10px; text-align: center; position: relative; }
+  .hero .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold);
+    background: rgba(255,176,0,.1); border: 1px solid rgba(255,176,0,.3); padding: 5px 12px; border-radius: 99px; animation: vIn .6s var(--ease) both; }
+  .hero h1 { font-size: clamp(34px, 7vw, 64px); line-height: 1.02; margin: 16px 0 12px; font-weight: 950; letter-spacing: -.02em; }
+  .hero h1 .w { display: inline-block; animation: wordIn .8s var(--spring) both; animation-delay: calc(var(--i) * .09s + .1s); }
+  @keyframes wordIn { from { opacity: 0; transform: translateY(40px) rotate(6deg) scale(.9); filter: blur(6px); } }
+  .hero h1 .g { background: linear-gradient(90deg, #ffd24a, #ff7a00, #4ade80, #ffd24a); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: wordIn .8s var(--spring) both, shift 5s linear infinite; animation-delay: calc(var(--i) * .09s + .1s), 0s; }
+  .hero p.lead { color: var(--muted); margin: 0 auto 24px; max-width: 560px; font-size: 17px; animation: vIn .7s .35s var(--ease) both; }
+  .search { display: flex; gap: 8px; max-width: 580px; margin: 0 auto; position: relative; animation: vIn .7s .45s var(--ease) both; }
+  .search .field { flex: 1; position: relative; min-width: 0; }
+  .search .field::before { content: ""; position: absolute; inset: -2px; border-radius: 18px; background: conic-gradient(from var(--ang, 0deg), #ffb000, #4ade80, #c77dff, #ffb000);
+    opacity: .55; filter: blur(8px); animation: spinAng 6s linear infinite; z-index: 0; }
+  @property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  @keyframes spinAng { to { --ang: 360deg; } }
+  .search input { position: relative; z-index: 1; width: 100%; font: inherit; font-size: 18px; padding: 16px 16px 16px 44px; border-radius: 16px; border: 1px solid var(--line2);
+    background: #121722; color: var(--text); outline: none; transition: border-color .2s, box-shadow .2s; }
+  .search input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(255,176,0,.18); }
+  .search .at { position: absolute; z-index: 2; left: 17px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; pointer-events: none; }
+  .btn { flex: none; font-weight: 800; border: 0; border-radius: 16px; padding: 0 22px; background: linear-gradient(135deg, #ffc533, #ff8a00); color: #1a1200; cursor: pointer;
+    box-shadow: 0 10px 24px -8px rgba(255,150,0,.8); transition: transform .2s var(--spring), box-shadow .2s; position: relative; overflow: hidden; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(255,150,0,.9); }
+  .btn:active { transform: scale(.96); }
+  .btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; animation: sheen 3.5s ease-in-out infinite; }
+  .btn.ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--line2); padding: 9px 15px; font-size: 14px; box-shadow: none; font-weight: 700; }
+  .btn.ghost::after { display: none; }
+  .btn.ghost:hover { border-color: var(--gold); }
+  .suggest { position: absolute; top: 100%; left: 0; right: 0; margin-top: 8px; background: var(--panel-solid); border: 1px solid var(--line2); border-radius: 14px; overflow: hidden; z-index: 20; text-align: left; display: none;
+    box-shadow: 0 20px 40px rgba(0,0,0,.5); animation: vIn .2s ease; }
+  .suggest button { display: flex; width: 100%; gap: 10px; align-items: center; padding: 11px 14px; background: none; border: 0; color: var(--text); cursor: pointer; text-align: left; }
   .suggest button:hover, .suggest button.sel { background: var(--panel2); }
-  main { padding: 26px 0 60px; }
-  section { margin-top: 34px; }
-  h2 { font-size: 22px; margin: 0 0 14px; display: flex; align-items: center; gap: 10px; }
-  h2 small { font-size: 14px; color: var(--muted); font-weight: 400; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; }
-  .me { display: none; }
-  .me.show { display: block; animation: pop .35s ease; }
-  @keyframes pop { from { transform: translateY(8px); opacity: 0; } }
-  .me-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-  .badge { width: 66px; height: 66px; border-radius: 18px; display: grid; place-items: center; font-weight: 900; font-size: 26px; color: #10131a; flex: none; }
-  .me-name { font-size: 24px; font-weight: 800; word-break: break-all; }
+  .pills { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 18px; animation: vIn .7s .55s var(--ease) both; }
+  .pill-i { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; padding: 6px 12px; border-radius: 99px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); cursor: pointer; transition: border-color .2s, transform .2s var(--spring); }
+  .pill-i:hover { border-color: var(--line2); transform: translateY(-2px); }
+  .pill-i b { color: var(--text); font-variant-numeric: tabular-nums; }
+  .sleep-note { display: none; margin: 18px auto 0; max-width: 580px; padding: 12px 14px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); text-align: center; }
+  .sleep-note.show { display: block; }
+
+  /* Häuser-Parade */
+  .parade { margin: 34px -18px 0; overflow: hidden; position: relative; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .parade .track { display: flex; gap: 14px; width: max-content; animation: marquee 80s linear infinite; padding: 10px 0 18px; }
+  .parade:hover .track { animation-play-state: paused; }
+  .parade .ph { width: 108px; height: 108px; flex: none; cursor: pointer; transition: transform .3s var(--spring); position: relative; }
+  .parade .ph img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.5)); }
+  .parade .ph:hover { transform: translateY(-8px) scale(1.12); }
+  .parade .ph span { position: absolute; left: 50%; bottom: -4px; transform: translateX(-50%); font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: rgba(0,0,0,.6); color: #fff; white-space: nowrap; opacity: 0; transition: opacity .2s; }
+  .parade .ph:hover span { opacity: 1; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* Mein Haus */
+  .me { display: none; margin-top: 26px; position: relative; overflow: hidden; }
+  .me.show { display: block; animation: popIn .55s var(--spring); }
+  .me::before { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 240px at 85% 50%, var(--mc, rgba(255,176,0,.2)), transparent 70%); pointer-events: none; opacity: .5; }
+  @keyframes popIn { from { transform: translateY(16px) scale(.97); opacity: 0; } }
+  .me-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; position: relative; }
+  .badge { width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center; font-weight: 900; font-size: 26px; color: #10131a; flex: none; box-shadow: 0 10px 24px -8px currentColor; animation: iconIn .6s var(--spring); }
+  .me-name { font-size: 26px; font-weight: 900; word-break: break-all; line-height: 1.15; }
   .me-house { color: var(--muted); }
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
-  .chip { font-size: 13px; padding: 3px 10px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line); }
+  .chips { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 7px; }
+  .chip { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: var(--panel2); border: 1px solid var(--line2); }
   .chip.gold { border-color: rgba(255,176,0,.5); color: var(--gold); }
   .chip.vip { border-color: rgba(199,125,255,.5); color: var(--purple); }
   .me-actions { margin-left: auto; display: flex; gap: 8px; }
-  .bar { height: 14px; border-radius: 99px; background: var(--panel2); overflow: hidden; margin: 16px 0 6px; border: 1px solid var(--line); }
-  .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0; transition: width .8s ease; }
-  .bar-text { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; gap: 10px; flex-wrap: wrap; }
-  .nf { color: var(--muted); }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 12px; }
-  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; }
-  .stat b { display: block; font-size: 26px; line-height: 1.2; }
-  .stat span { color: var(--muted); font-size: 14px; }
-  .stat .sub { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mini { height: 6px; background: var(--panel2); border-radius: 99px; margin-top: 8px; overflow: hidden; }
-  .mini i { display: block; height: 100%; background: var(--red); }
-  .grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-  @media (max-width: 760px) { .grid2 { grid-template-columns: 1fr; } .me-actions { margin-left: 0; } .suggest { right: 0; } }
-  table { width: 100%; border-collapse: collapse; }
-  td { padding: 9px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
-  tr:last-child td { border-bottom: 0; }
-  tr.hl td { background: rgba(255,176,0,.08); }
-  .rank { width: 42px; font-weight: 800; color: var(--muted); text-align: center; }
-  .r1 { color: #ffd34d; } .r2 { color: #cfd6e2; } .r3 { color: #e3a16b; }
-  .nm { font-weight: 700; word-break: break-all; }
-  .hs { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
-  .xp { text-align: right; font-weight: 700; white-space: nowrap; }
-  .filter { width: 100%; font: inherit; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); margin-bottom: 8px; }
-  .more { margin-top: 10px; }
-  .scroll { max-height: 520px; overflow: auto; }
-  .feed { list-style: none; margin: 0; padding: 0; }
-  .feed li { display: flex; gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); }
-  .feed li:last-child { border-bottom: 0; }
-  .feed .ic { width: 28px; text-align: center; flex: none; }
-  .feed .tx { flex: 1; word-break: break-word; }
-  .feed .tm { color: var(--muted); font-size: 13px; white-space: nowrap; }
-  .empty { color: var(--muted); padding: 10px 2px; }
-  .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-  .how .card h3 { margin: 4px 0 6px; font-size: 17px; }
-  .how .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .how .em { font-size: 28px; }
-  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
-  .lv { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-  .lv .n { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #10131a; flex: none; }
-  .lv .t { flex: 1; min-width: 0; }
-  .lv .t b { display: block; font-size: 15px; line-height: 1.25; }
-  .lv .t span { font-size: 13px; color: var(--muted); }
-  .lv.vip { border-color: rgba(199,125,255,.45); background: linear-gradient(135deg, rgba(199,125,255,.12), var(--panel)); }
-  .lv.mine { outline: 2px solid var(--gold); }
-  .me-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: center; }
-  .me-img { width: 100%; max-height: 300px; object-fit: contain; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); cursor: zoom-in; }
-  @media (max-width: 760px) { .me-grid { grid-template-columns: 1fr; } .me-img { max-height: 240px; } }
+  .bar { height: 16px; border-radius: 99px; background: rgba(0,0,0,.35); overflow: hidden; margin: 18px 0 7px; border: 1px solid var(--line); position: relative; }
+  .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0; transition: width 1.3s var(--ease); position: relative; overflow: hidden; }
+  .bar i::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,.18) 0 8px, transparent 8px 16px); animation: stripes 1s linear infinite; }
+  @keyframes stripes { to { background-position: 22.6px 0; } }
+  .bar-text { display: flex; justify-content: space-between; color: var(--muted); font-size: 14px; gap: 10px; flex-wrap: wrap; position: relative; }
+  .nf { color: var(--muted); position: relative; }
+  .me-grid { display: grid; grid-template-columns: 1fr 260px; gap: 18px; align-items: center; position: relative; }
+  .me-img { width: 100%; max-height: 280px; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); cursor: zoom-in; }
+  @media (max-width: 760px) { .me-grid { grid-template-columns: 1fr; } .me-img { max-height: 230px; } .me-actions { margin-left: 0; } }
+
+  /* Stadt-Statistik */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 14px 16px; position: relative; overflow: hidden; transition: transform .3s var(--spring), border-color .2s; }
+  .stat:hover { transform: translateY(-4px); border-color: var(--line2); }
+  .stat .si { position: absolute; right: -6px; bottom: -14px; font-size: 54px; opacity: .1; transform: rotate(-12deg); transition: transform .4s var(--spring), opacity .3s; }
+  .stat:hover .si { transform: rotate(0) scale(1.15); opacity: .2; }
+  .stat b { display: block; font-size: 28px; line-height: 1.2; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 13.5px; }
+  .stat .sub { display: block; color: var(--muted); font-size: 12.5px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini { height: 7px; background: rgba(0,0,0,.35); border-radius: 99px; margin-top: 8px; overflow: hidden; }
+  .mini i { display: block; height: 100%; background: linear-gradient(90deg, #ff9a3d, var(--red)); border-radius: 99px; transition: width 1s var(--ease); }
+  .stat.hot { border-color: rgba(255,90,95,.5); animation: hot 1.2s ease-in-out infinite; }
+  @keyframes hot { 50% { box-shadow: 0 0 0 4px rgba(255,90,95,.15), 0 0 30px rgba(255,90,95,.25); } }
+
+  /* Showcase */
   .show2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   @media (max-width: 760px) { .show2 { grid-template-columns: 1fr; } }
-  .showcase { position: relative; overflow: hidden; text-align: center; padding: 18px 18px 16px; cursor: pointer; }
-  .showcase::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 220px at 50% 60%, var(--glow, rgba(255,176,0,.18)), transparent 70%); pointer-events: none; }
-  .showcase img { position: relative; height: 300px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); transition: transform .3s; }
-  .showcase:hover img { transform: translateY(-4px) scale(1.02); }
-  .showcase .lbl { position: relative; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
-  .showcase .ttl { position: relative; font-size: 22px; font-weight: 800; margin-top: 2px; }
+  .showcase { position: relative; overflow: hidden; text-align: center; padding: 20px 18px 16px; cursor: pointer; transition: transform .35s var(--spring), border-color .2s; }
+  .showcase:hover { transform: translateY(-5px); border-color: var(--line2); }
+  .showcase::before { content: ""; position: absolute; inset: 0; background: radial-gradient(400px 220px at 50% 62%, var(--glow, rgba(255,176,0,.2)), transparent 70%); pointer-events: none; }
+  .showcase img { position: relative; height: 280px; max-width: 100%; object-fit: contain; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+  .showcase .lbl { position: relative; font-size: 12.5px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .1em; }
+  .showcase .ttl { position: relative; font-size: 24px; font-weight: 900; margin-top: 2px; }
   .showcase .sub { position: relative; color: var(--muted); font-size: 14px; }
-  .lv { cursor: pointer; transition: transform .15s, border-color .15s; }
-  .lv:hover { transform: translateY(-2px); border-color: var(--gold); }
-  .lv img { width: 54px; height: 54px; object-fit: contain; flex: none; }
-  .modal { position: fixed; inset: 0; background: rgba(5,7,12,.78); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; backdrop-filter: blur(4px); }
-  .modal.open { display: flex; animation: fade .2s; }
-  @keyframes fade { from { opacity: 0; } }
-  .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; width: min(560px, 100%); max-height: 94vh; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; padding: 18px 18px 20px; position: relative; text-align: center; }
-  .modal-box::-webkit-scrollbar { display: none; }
-  #mImgWrap { overflow: hidden; border-radius: 18px; padding: 14px 0; margin: 6px 0 4px; }
-  #mImgWrap::before { inset: 4%; }
-  .modal-box img { width: 100%; max-height: 50vh; object-fit: contain; margin: 6px 0 4px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
-  .modal-box h3 { margin: 4px 0 2px; font-size: 24px; }
-  .modal-box .meta { color: var(--muted); }
-  .modal-box .need { margin-top: 10px; font-weight: 700; color: var(--gold); }
-  .mx { position: absolute; top: 10px; right: 12px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; border-radius: 10px; font-size: 20px; cursor: pointer; }
-  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
-  .nav .btn.ghost { padding: 10px 16px; }
-  footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; padding: 22px 0 40px; text-align: center; }
-  .sleep-note { display: none; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); text-align: center; }
-  .sleep-note.show { display: block; }
 
-  /* ================= Animationen ================= */
-  .reveal { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
-  .reveal.in { opacity: 1; transform: none; }
-  .reveal.up { transform: translateY(-28px) scale(.98); }
-  h2.reveal { transform: translateX(-24px); }
-  h2.reveal.in { transform: none; }
+  /* Live-Feed */
+  .feed { list-style: none; margin: 0; padding: 0; }
+  .feed li { display: flex; gap: 12px; align-items: center; padding: 10px 4px; border-bottom: 1px solid var(--line); animation: feedIn .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  .feed li.new { animation: feedNew 1.6s ease; }
+  @keyframes feedIn { from { opacity: 0; transform: translateX(-14px); } }
+  @keyframes feedNew { 0% { background: rgba(255,176,0,.25); } 100% { background: transparent; } }
+  .feed li:last-child { border-bottom: 0; }
+  .feed .ic { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: var(--panel2); flex: none; }
+  .feed .tx { flex: 1; word-break: break-word; }
+  .feed .tm { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .empty { color: var(--muted); padding: 10px 2px; }
+  .twocol { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 820px) { .twocol { grid-template-columns: 1fr; } }
+  .race { display: flex; align-items: center; gap: 14px; }
+  .race .flag { font-size: 34px; animation: wave 1.4s ease-in-out infinite; transform-origin: 20% 90%; }
+  @keyframes wave { 50% { transform: rotate(-12deg); } }
+  .race b { font-size: 30px; font-weight: 900; font-variant-numeric: tabular-nums; display: block; line-height: 1.1; }
+  .race span { color: var(--muted); font-size: 14px; }
+  .bomb { margin-top: 14px; }
+  .bomb .bt { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); }
+  .bomb .bt b { color: var(--text); }
+  .bomb .mini { height: 12px; }
 
-  /* Häuser-Effekte: je höher die Stufe, desto mehr Show */
+  /* ================= Rangliste ================= */
+  .podium { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 12px; align-items: end; max-width: 720px; margin: 10px auto 0; }
+  .pod { text-align: center; cursor: pointer; min-width: 0; }
+  .pod .hx { height: 120px; margin: 0 auto; }
+  .pod .hx img { height: 120px; width: 100%; object-fit: contain; filter: drop-shadow(0 10px 14px rgba(0,0,0,.5)); }
+  .pod.p1 .hx, .pod.p1 .hx img { height: 150px; }
+  .pod .crown { font-size: 28px; display: block; animation: crown 2s ease-in-out infinite; height: 34px; }
+  @keyframes crown { 50% { transform: translateY(-5px) rotate(-8deg); } }
+  .pod .pn { font-weight: 900; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 6px; }
+  .pod .px { color: var(--muted); font-size: 13px; }
+  .pod .ped { margin-top: 10px; border-radius: 14px 14px 6px 6px; display: grid; place-items: center; font-size: 34px; font-weight: 950; color: rgba(0,0,0,.55);
+    transform-origin: bottom; transform: scaleY(0); transition: transform .9s var(--spring); transition-delay: var(--pd, 0s); position: relative; overflow: hidden;
+    box-shadow: inset 0 -8px 0 rgba(0,0,0,.18), inset 0 4px 0 rgba(255,255,255,.35); }
+  .pod .ped::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.45) 50%, transparent 60%); background-size: 250% 100%; animation: sheen 3.5s ease-in-out infinite; }
+  .podium.in .ped { transform: none; }
+  .pod.p1 .ped { height: 130px; background: linear-gradient(#ffe27a, #ffb000); --pd: .25s; }
+  .pod.p2 .ped { height: 96px; background: linear-gradient(#eef2f7, #a9b3c2); --pd: .1s; }
+  .pod.p3 .ped { height: 72px; background: linear-gradient(#f2bd8c, #c27a43); --pd: .4s; }
+  .pod.me-hl .pn { color: var(--gold); }
+  .filter { width: 100%; font: inherit; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line2); background: rgba(0,0,0,.25); color: var(--text); margin-bottom: 10px; outline: none; }
+  .filter:focus { border-color: var(--gold); }
+  .rlist { display: grid; gap: 6px; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 13px; background: rgba(255,255,255,.025); border: 1px solid transparent; cursor: pointer;
+    transition: transform .25s var(--spring), border-color .2s, background .2s; animation: feedIn .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 30ms); }
+  .row:hover { transform: translateX(4px); border-color: var(--line2); background: rgba(255,255,255,.05); }
+  .row.hl { background: rgba(255,176,0,.1); border-color: rgba(255,176,0,.4); }
+  .row .rk { width: 34px; text-align: center; font-weight: 900; color: var(--muted); flex: none; font-variant-numeric: tabular-nums; }
+  .row .th { width: 42px; height: 42px; flex: none; }
+  .row .th img { width: 42px; height: 42px; object-fit: contain; }
+  .row .nm { font-weight: 800; word-break: break-all; line-height: 1.2; }
+  .row .hs { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  .row .mid { flex: 1; min-width: 0; }
+  .row .xp { font-weight: 900; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .row .xp small { color: var(--muted); font-weight: 600; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+  .more { margin-top: 12px; width: 100%; }
+
+  /* ================= Häuser ================= */
+  .tabs2 { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 12px; scrollbar-width: none; position: sticky; top: 57px; z-index: 5; }
+  .tabs2::-webkit-scrollbar { display: none; }
+  .tabs2 button { flex: none; border: 1px solid var(--line2); background: var(--panel); color: var(--muted); padding: 8px 14px; border-radius: 99px; cursor: pointer; font-weight: 700; font-size: 14px;
+    transition: all .25s var(--spring); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .tabs2 button:hover { color: var(--text); transform: translateY(-2px); }
+  .tabs2 button.on { color: #1a1200; background: var(--tc, var(--gold)); border-color: transparent; box-shadow: 0 8px 20px -8px var(--tc, var(--gold)); }
+  .tabs2 button small { opacity: .7; font-weight: 600; }
+  .tgroup { margin-top: 22px; }
+  .tgroup:first-child { margin-top: 6px; }
+  .tgroup h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 15px; text-transform: uppercase; letter-spacing: .1em; color: var(--tc); }
+  .tgroup h3 small { color: var(--muted); text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .tgroup h3::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--tc), transparent); opacity: .5; }
+  .levels { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+  .lv { position: relative; overflow: hidden; padding: 12px 12px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; cursor: pointer; text-align: center;
+    transition: transform .3s var(--spring), border-color .2s, box-shadow .3s; }
+  .lv:hover { transform: translateY(-5px) scale(1.02); border-color: var(--lc, var(--gold)); box-shadow: 0 16px 30px -14px var(--lc, var(--gold)); }
+  .lv .hx { height: 110px; }
+  .lv .hx img { height: 110px; width: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+  .lv .num { position: absolute; top: 9px; left: 9px; min-width: 28px; height: 24px; padding: 0 7px; border-radius: 8px; display: grid; place-items: center; font-weight: 900; font-size: 12.5px; color: #10131a; z-index: 4; }
+  .lv b { display: block; font-size: 14.5px; line-height: 1.25; margin-top: 6px; }
+  .lv span { font-size: 12.5px; color: var(--muted); }
+  .lv.vip { border-color: rgba(199,125,255,.4); background: linear-gradient(160deg, rgba(199,125,255,.16), var(--panel) 70%); }
+  .lv.mine { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold), 0 16px 30px -14px var(--gold); }
+  .lv.mine::before { content: "DEIN HAUS"; position: absolute; top: 9px; right: -26px; transform: rotate(35deg); background: var(--gold); color: #1a1200; font-size: 9.5px; font-weight: 900; padding: 2px 28px; z-index: 5; letter-spacing: .06em; }
+  .lv.t3, .lv.t4 { background: linear-gradient(160deg, rgba(255,210,74,.08), var(--panel) 60%); }
+  .lv.t4 { border-color: rgba(255,210,74,.4); }
+  .lv.t3::after, .lv.t4::after, .lv.t5::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); background-size: 250% 100%; animation: sheen 4.5s ease-in-out infinite; }
+  .lv.t4::after { animation-duration: 3.2s; background-image: linear-gradient(105deg, transparent 40%, rgba(255,230,150,.16) 50%, transparent 60%); }
+  .lv.t5::after { animation-duration: 3s; background-image: linear-gradient(105deg, transparent 40%, rgba(220,170,255,.18) 50%, transparent 60%); }
+  @keyframes sheen { 0%, 40% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
+
+  /* ================= Mitmachen ================= */
+  .steps { position: relative; display: grid; gap: 14px; }
+  .steps::before { content: ""; position: absolute; left: 31px; top: 30px; bottom: 30px; width: 3px; border-radius: 3px; background: var(--line2); }
+  .steps::after { content: ""; position: absolute; left: 31px; top: 30px; width: 3px; border-radius: 3px; height: 0; background: linear-gradient(var(--gold), var(--green), var(--purple)); transition: height 2.2s var(--ease); }
+  .steps.in::after { height: calc(100% - 60px); }
+  .step { display: flex; gap: 16px; align-items: flex-start; position: relative; }
+  .step .sn { width: 64px; height: 64px; flex: none; border-radius: 20px; display: grid; place-items: center; font-size: 30px; position: relative; z-index: 1;
+    background: var(--panel-solid); border: 2px solid var(--sc, var(--gold)); box-shadow: 0 0 0 6px var(--bg), 0 10px 24px -8px var(--sc, var(--gold)); transition: transform .4s var(--spring); }
+  .step:hover .sn { transform: rotate(-8deg) scale(1.1); }
+  .step .sb { flex: 1; padding: 14px 18px; }
+  .step h3 { margin: 0 0 4px; font-size: 18px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .step h3 .tag { font-size: 11.5px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.08); color: var(--sc, var(--gold)); letter-spacing: .04em; }
+  .step p { margin: 0; color: var(--muted); }
+  .kw { display: inline-block; font-family: ui-monospace, Consolas, monospace; font-weight: 800; color: #1a1200; background: var(--gold); padding: 0 7px; border-radius: 6px; animation: kw 2.4s ease-in-out infinite; }
+  @keyframes kw { 50% { box-shadow: 0 0 0 4px rgba(255,176,0,.25); } }
+
+  /* ================= Fragen + Rüdiger ================= */
+  .rcard { display: grid; grid-template-columns: 150px 1fr; gap: 22px; align-items: center; position: relative; overflow: hidden; }
+  .rcard::before { content: ""; position: absolute; inset: 0; background: radial-gradient(360px 200px at 10% 50%, rgba(255,176,0,.22), transparent 70%); pointer-events: none; }
+  .rcard .rp { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 4px solid var(--gold); position: relative; background: #8fb9de; animation: rbob 3.4s ease-in-out infinite;
+    box-shadow: 0 0 0 8px rgba(255,176,0,.12), 0 18px 40px rgba(0,0,0,.5); }
+  .rcard .rp img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.28) translateY(6%); }
+  .rcard h2 { margin-bottom: 6px; } .rcard h2::after { display: none; }
+  .rcard p { margin: 0 0 10px; color: var(--muted); position: relative; }
+  .rcard .quote { position: relative; background: #fff; color: #161a22; border-radius: 16px 16px 16px 4px; padding: 10px 14px; font-weight: 600; display: inline-block; max-width: 100%; min-height: 44px; }
+  @media (max-width: 600px) { .rcard { grid-template-columns: 1fr; text-align: center; } .rcard .rp { margin: 0 auto; width: 120px; height: 120px; } }
+  .faq { display: grid; gap: 10px; }
+  .qa { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; transition: border-color .25s, background .25s; }
+  .qa.open { border-color: rgba(74,222,128,.45); background: rgba(30,40,40,.6); }
+  .qa button { width: 100%; text-align: left; background: none; border: 0; color: var(--text); padding: 16px 18px; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+  .qa .qi { width: 30px; height: 30px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--panel2); font-size: 16px; }
+  .qa .chev { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.06); transition: transform .4s var(--spring), background .2s; flex: none; color: var(--green); }
+  .qa.open .chev { transform: rotate(180deg); background: rgba(74,222,128,.15); }
+  .qa .ans { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+  .qa.open .ans { grid-template-rows: 1fr; }
+  .qa .ans > div { overflow: hidden; }
+  .qa .ans p { margin: 0; padding: 0 18px 16px 60px; color: var(--muted); line-height: 1.6; }
+  @media (max-width: 600px) { .qa .ans p { padding-left: 18px; } }
+
+  /* ================= Fußzeile ================= */
+  footer { color: var(--muted); font-size: 13.5px; padding: 40px 0 calc(var(--dock) + 120px); text-align: center; border-top: 1px solid var(--line); margin-top: 40px; }
+  .legal { margin-top: 12px; font-size: 12px; opacity: .7; max-width: 640px; margin-left: auto; margin-right: auto; }
+  main + footer { margin-top: 0; }
+
+  /* ================= Dock (Leiste unten) ================= */
+  .dock { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 45; transform: translateX(-50%); display: flex; padding: 6px; gap: 2px; border-radius: 24px;
+    background: rgba(18,22,32,.72); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.1);
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); animation: dockIn .8s .3s var(--spring) both; }
+  @keyframes dockIn { from { transform: translate(-50%, 140%); } }
+  .dock button { position: relative; z-index: 1; width: min(76px, 18.4vw); padding: 8px 0 7px; border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    font-size: 11px; font-weight: 700; letter-spacing: .02em; border-radius: 18px; transition: color .25s; overflow: hidden; }
+  .dock button svg { width: 24px; height: 24px; transition: transform .45s var(--spring); }
+  .dock button:hover { color: var(--text); }
+  .dock button:hover svg { transform: translateY(-2px); }
+  .dock button.on { color: #fff; }
+  .dock button.on svg { transform: translateY(-2px) scale(1.12); animation: hop .55s var(--spring); color: var(--tc); filter: drop-shadow(0 0 8px var(--tc)); }
+  @keyframes hop { 0% { transform: scale(.7); } 50% { transform: translateY(-7px) scale(1.2); } }
+  .dock .glider { position: absolute; top: 6px; left: 6px; height: calc(100% - 12px); border-radius: 18px; z-index: 0; pointer-events: none;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--tc, #ffb000) 32%, transparent), color-mix(in srgb, var(--tc, #ffb000) 8%, transparent));
+    border: 1px solid color-mix(in srgb, var(--tc, #ffb000) 55%, transparent); transition: transform .5s var(--spring), width .5s var(--spring), --tc .3s; }
+  .dock .glider::after { content: ""; position: absolute; left: 50%; bottom: -1px; width: 26px; height: 3px; border-radius: 3px; transform: translateX(-50%); background: var(--tc, #ffb000); box-shadow: 0 0 12px var(--tc, #ffb000); }
+  .dock .badge2 { position: absolute; top: 4px; right: calc(50% - 22px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 99px; background: var(--red); color: #fff; font-size: 10px; font-weight: 900; display: none; place-items: center; animation: popIn .4s var(--spring); }
+  .dock .badge2.show { display: grid; }
+  .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.25); transform: scale(0); animation: rip .6s ease-out; pointer-events: none; }
+  @keyframes rip { to { transform: scale(4); opacity: 0; } }
+
+  /* ================= Häuser-Effekte ================= */
   .hx { position: relative; display: grid; place-items: center; isolation: isolate; }
   .hx img { position: relative; z-index: 2; }
   .hx::before { content: ""; position: absolute; inset: 8%; border-radius: 50%; z-index: 0; opacity: 0; }
@@ -181,128 +369,221 @@
   @keyframes float { 50% { transform: translateY(-6px); } }
   @keyframes glow { 50% { transform: scale(1.12); opacity: .35; } }
   @keyframes spinGlow { to { transform: rotate(360deg); } }
-  .lv .hx { width: 54px; height: 54px; flex: none; }
-  .lv .hx img { width: 54px; height: 54px; object-fit: contain; }
-  .lv.t3, .lv.t4 { background: linear-gradient(135deg, rgba(255,210,74,.06), var(--panel) 60%); }
-  .lv.t4 { border-color: rgba(255,210,74,.45); }
-  .lv.t3::after, .lv.t4::after, .lv.t5::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.10) 50%, transparent 60%); background-size: 250% 100%; animation: sheen 4.5s ease-in-out infinite; }
-  .lv.t4::after { animation-duration: 3.2s; background-image: linear-gradient(105deg, transparent 40%, rgba(255,230,150,.16) 50%, transparent 60%); }
-  .lv.t5::after { animation-duration: 3s; background-image: linear-gradient(105deg, transparent 40%, rgba(220,170,255,.18) 50%, transparent 60%); }
-  @keyframes sheen { 0%, 40% { background-position: 130% 0; } 100% { background-position: -30% 0; } }
-  .lv { position: relative; overflow: hidden; }
 
-  /* Rizzler Rüdiger am Rand */
-  .rudi { position: fixed; right: 18px; bottom: 18px; z-index: 40; display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse; }
-  .rudi-av { width: 104px; flex: none; text-align: center; cursor: pointer; }
-  .rudi-pic { width: 96px; height: 96px; margin: 0 auto; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid var(--gold);
+  /* ================= Großbild ================= */
+  .modal { position: fixed; inset: 0; background: rgba(5,7,12,.8); display: none; align-items: center; justify-content: center; z-index: 60; padding: 16px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .modal.open { display: flex; animation: fade .25s; }
+  .modal.open .modal-box { animation: popIn .45s var(--spring); }
+  @keyframes fade { from { opacity: 0; } }
+  .modal-box { background: var(--panel-solid); border: 1px solid var(--line2); border-radius: 24px; width: min(560px, 100%); max-height: 94vh; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; padding: 20px 18px 20px; position: relative; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+  .modal-box::-webkit-scrollbar { display: none; }
+  #mImgWrap { overflow: hidden; border-radius: 18px; padding: 14px 0; margin: 6px 0 4px; }
+  #mImgWrap::before { inset: 4%; }
+  #mImgWrap img { transition: opacity .25s, transform .35s var(--spring); }
+  #mImgWrap.swap img { opacity: 0; transform: scale(.9); }
+  .modal-box img { width: 100%; max-height: 48vh; object-fit: contain; margin: 6px 0 4px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.5)); }
+  .modal-box h3 { margin: 4px 0 2px; font-size: 26px; font-weight: 900; }
+  .modal-box .meta { color: var(--muted); }
+  .modal-box .need { margin-top: 10px; font-weight: 800; color: var(--gold); }
+  .mx { position: absolute; top: 12px; right: 12px; background: var(--panel2); border: 1px solid var(--line2); color: var(--text); width: 38px; height: 38px; border-radius: 12px; font-size: 20px; cursor: pointer; z-index: 5; transition: transform .3s var(--spring); }
+  .mx:hover { transform: rotate(90deg); }
+  .mnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 14px; }
+  .mnav .btn.ghost { padding: 10px 16px; }
+
+  /* ================= Rizzler Rüdiger am Rand ================= */
+  .rudi { position: fixed; right: 18px; bottom: calc(var(--dock) + 18px + env(safe-area-inset-bottom)); z-index: 40; display: flex; align-items: flex-end; gap: 10px; flex-direction: row-reverse; animation: vIn .8s 1s var(--ease) both; }
+  .rudi-av { width: 96px; flex: none; text-align: center; cursor: pointer; }
+  .rudi-pic { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; overflow: hidden; position: relative; border: 3px solid var(--gold);
     box-shadow: 0 0 0 4px rgba(255,176,0,.18), 0 10px 24px rgba(0,0,0,.5); animation: rbob 3.4s ease-in-out infinite; background: #8fb9de; }
   .rudi-pic img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.28) translateY(6%); }
-  .rudi-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%);
+  .rudi-pic::after, .rcard .rp::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%);
     background-size: 300% 100%; animation: sheen 5s ease-in-out infinite; mix-blend-mode: screen; }
   .rudi.talk .rudi-pic { animation: rtalk .35s ease-in-out infinite; }
   @keyframes rbob { 50% { transform: translateY(-5px) rotate(-2deg); } }
   @keyframes rtalk { 50% { transform: translateY(-3px) rotate(2deg) scale(1.03); } }
-  .rudi-tag { margin-top: 6px; font-size: 11px; line-height: 1.2; font-weight: 800; letter-spacing: .03em; color: #1a1200;
+  .rudi-tag { margin-top: 6px; font-size: 10.5px; line-height: 1.2; font-weight: 800; letter-spacing: .03em; color: #1a1200;
     background: linear-gradient(90deg, #ffd24a, #ff9a3d); border-radius: 8px; padding: 4px 6px; box-shadow: 0 4px 10px rgba(0,0,0,.35); }
-  .rudi-tag small { display: block; font-weight: 600; font-size: 9.5px; letter-spacing: .08em; opacity: .8; }
+  .rudi-tag small { display: block; font-weight: 600; font-size: 9px; letter-spacing: .08em; opacity: .8; }
   .rudi-bub { max-width: 260px; background: #fff; color: #161a22; border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14.5px; line-height: 1.35;
-    box-shadow: 0 10px 26px rgba(0,0,0,.45); margin-bottom: 44px; position: relative; transform-origin: 100% 100%; transition: transform .3s cubic-bezier(.3,1.5,.5,1), opacity .25s; }
+    box-shadow: 0 10px 26px rgba(0,0,0,.45); margin-bottom: 40px; position: relative; transform-origin: 100% 100%; transition: transform .3s var(--spring), opacity .25s; }
   .rudi-bub.hide { transform: scale(.6); opacity: 0; pointer-events: none; }
   .rudi-bub b { color: #b36b00; }
+  .rudi-bub a.go { display: inline-block; margin-top: 6px; font-size: 13px; font-weight: 800; color: #b36b00; text-decoration: none; cursor: pointer; }
   .rudi-x { position: absolute; top: -8px; left: -8px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: #2a3242; color: #fff; font-size: 13px; cursor: pointer; line-height: 22px; padding: 0; }
   .rudi-hint { display: block; margin-top: 4px; font-size: 11.5px; color: #6b7280; }
   @media (max-width: 760px) {
-    .rudi { right: 10px; bottom: 10px; }
-    .rudi-av { width: 92px; } .rudi-pic { width: 66px; height: 66px; } .rudi-tag { font-size: 9.5px; padding: 3px 4px; } .rudi-tag small { font-size: 7.5px; letter-spacing: .04em; }
-    .rudi-bub { max-width: 210px; font-size: 13.5px; margin-bottom: 36px; }
+    :root { --dock: 74px; }
+    .rudi { right: 8px; }
+    .rudi-av { width: 70px; } .rudi-pic { width: 56px; height: 56px; border-width: 2px; } .rudi-tag { font-size: 8.5px; padding: 2px 3px; } .rudi-tag small { display: none; }
+    .rudi-bub { max-width: 210px; font-size: 13.5px; margin-bottom: 26px; }
+    .dock button { font-size: 10px; } .dock button svg { width: 22px; height: 22px; }
+    .parade .ph { width: 84px; height: 84px; }
+    .lv .hx, .lv .hx img { height: 90px; }
+    .levels { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); }
+    .tabs2 { top: 53px; }
+    .hero { padding-top: 30px; } .hero .kicker { font-size: 10.5px; letter-spacing: .05em; }
+    .hero p.lead { font-size: 15.5px; }
+    .steps::before, .steps::after { left: 23px; }
+    .step { gap: 10px; } .step .sn { width: 48px; height: 48px; font-size: 22px; border-radius: 15px; }
+    .step .sb { padding: 12px 14px; } .step h3 { font-size: 16.5px; }
+    .vhead { padding-top: 24px; } .vhead .vi { width: 50px; height: 50px; font-size: 26px; }
+    .pod .pn { font-size: 13.5px; } .pod .ped { font-size: 26px; }
   }
-  footer { padding-bottom: 150px; }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+
+  /* ================= Einblenden beim Scrollen ================= */
+  .reveal { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity .7s ease, transform .7s var(--ease); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.up { transform: translateY(-28px) scale(.98); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } .pod .ped { transform: none; } .cube { display: none; } }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <div class="logo">
-        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v26H8z" fill="#ffb000"/><path d="M26 56V40h12v16" fill="#141821"/><path d="M4 32 32 8l28 24" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>SIGMAHAUSEN</span>
-      </div>
-      <div class="right">
-        <nav class="social" aria-label="Sigmahausen in sozialen Netzwerken">
-          <a class="tt" href="https://www.tiktok.com/@sigmahausenlive" target="_blank" rel="noopener" title="TikTok: @sigmahausenlive" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8z"/></svg></a>
-          <a class="ig" href="https://www.instagram.com/sigmahausen/" target="_blank" rel="noopener" title="Instagram: sigmahausen" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-          <a class="yt" href="https://www.youtube.com/@sigmahausen_live" target="_blank" rel="noopener" title="YouTube: @sigmahausen_live" aria-label="YouTube">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.5 4.6 12 4.6 12 4.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 7.2 31 31 0 0 0 1 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23 12a31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg></a>
-        </nav>
-        <div class="status"><i class="dot" id="dot"></i><span id="status">Lade Stadt …</span></div>
-      </div>
+<div class="bg" id="bg" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap top">
+    <div class="logo" id="logo" title="Zum Start">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 30 32 10l24 20v26H8z" fill="#ffb000"/><path d="M26 56V40h12v16" fill="#141821"/><path d="M4 32 32 8l28 24" fill="none" stroke="#4ade80" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SIGMAHAUSEN</span>
     </div>
-    <div class="hero">
-      <h1>Finde dein Haus in Sigmahausen</h1>
-      <p>Die Minecraft-Stadt aus dem TikTok-LIVE. Gib deinen TikTok-Namen ein und sieh dein Haus, deine Stufe und deinen Platz.</p>
-      <form class="search" id="form" autocomplete="off">
-        <span class="at">@</span>
-        <input id="q" placeholder="TikTok-Name (ohne @)" aria-label="TikTok-Name">
-        <button class="btn" type="submit">Suchen</button>
-        <div class="suggest" id="suggest"></div>
-      </form>
-      <div class="sleep-note" id="sleepNote">😴 Die Stadt schläft gerade. Du siehst den letzten Stand – sobald wir wieder live sind, geht es weiter.</div>
+    <div class="right">
+      <nav class="social" aria-label="Sigmahausen in sozialen Netzwerken">
+        <a class="tt" href="https://www.tiktok.com/@sigmahausenlive" target="_blank" rel="noopener" title="TikTok: @sigmahausenlive" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8a4.6 4.6 0 0 1-4.6-4.8z"/></svg></a>
+        <a class="ig" href="https://www.instagram.com/sigmahausen/" target="_blank" rel="noopener" title="Instagram: sigmahausen" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="yt" href="https://www.youtube.com/@sigmahausen_live" target="_blank" rel="noopener" title="YouTube: @sigmahausen_live" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2a3 3 0 0 0-2.1-2.1C18.5 4.6 12 4.6 12 4.6s-6.5 0-8.4.5A3 3 0 0 0 1.5 7.2 31 31 0 0 0 1 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.4.5 8.4.5s6.5 0 8.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23 12a31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1-5.4 3.1z"/></svg></a>
+      </nav>
+      <div class="status" title="Status der Stadt"><i class="dot" id="dot"></i><span id="status">Lade Stadt …</span></div>
     </div>
   </div>
 </header>
 
-<main class="wrap">
-  <div class="card me" id="me"></div>
+<main class="wrap" id="main">
 
-  <section>
-    <h2>🏙️ Die Stadt <small id="cityTime"></small></h2>
-    <div class="stats" id="stats"></div>
-  </section>
-
-  <section>
-    <h2>✨ Das kannst du erreichen</h2>
-    <div class="show2">
-      <div class="card showcase" id="showBiggest"></div>
-      <div class="card showcase" id="showGoal" style="--glow: rgba(199,125,255,.22)"></div>
+  <!-- ============ START ============ -->
+  <div class="view" id="v-start" data-tab="start">
+    <div class="hero">
+      <div class="kicker">🏙️ Die Minecraft-Stadt aus dem TikTok-LIVE</div>
+      <h1><span class="w" style="--i:0">Finde</span> <span class="w" style="--i:1">dein</span> <span class="w" style="--i:2">Haus</span> <span class="w" style="--i:3">in</span><br><span class="w g" style="--i:4">Sigmahausen</span></h1>
+      <p class="lead">Gib deinen TikTok-Namen ein und sieh dein Haus, deine Stufe und deinen Platz in der Stadt.</p>
+      <form class="search" id="form" autocomplete="off">
+        <div class="field"><span class="at">@</span><input id="q" placeholder="Dein TikTok-Name" aria-label="TikTok-Name"></div>
+        <button class="btn" type="submit">Suchen</button>
+        <div class="suggest" id="suggest"></div>
+      </form>
+      <div class="pills" id="pills"></div>
+      <div class="sleep-note" id="sleepNote">😴 Die Stadt schläft gerade. Du siehst den letzten Stand – sobald wir wieder live sind, geht es weiter.</div>
     </div>
-  </section>
 
-  <section class="grid2">
-    <div>
-      <h2>🏆 Rangliste <small id="rankCount"></small></h2>
+    <div class="card me" id="me"></div>
+
+    <div class="parade" id="parade" title="Tipp auf ein Haus"><div class="track" id="paradeTrack"></div></div>
+
+    <section>
+      <h2>🏙️ Die Stadt <small id="cityTime"></small></h2>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section>
+      <h2>✨ Das kannst du erreichen</h2>
+      <div class="show2">
+        <div class="card showcase" id="showBiggest"></div>
+        <div class="card showcase" id="showGoal" style="--glow: rgba(199,125,255,.24)"></div>
+      </div>
+    </section>
+
+    <section class="twocol">
+      <div>
+        <h2>📡 Live aus der Stadt</h2>
+        <div class="card"><ul class="feed" id="feed"></ul></div>
+      </div>
+      <div>
+        <h2>⏱️ Als Nächstes</h2>
+        <div class="card" id="nextBox">
+          <div class="race"><span class="flag">🏁</span><div><b id="raceT">–</b><span id="raceL">bis zum nächsten Kart-Rennen</span></div></div>
+          <div class="bomb"><div class="bt"><span>☢️ Atombombe</span><span id="bombT"></span></div><div class="mini"><i id="bombBar" style="width:0"></i></div></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ RANGLISTE ============ -->
+  <div class="view" id="v-rang" data-tab="rang">
+    <div class="vhead" style="--a1:#ffd24a;--a2:#ff8a00"><div class="vi">🏆</div><div><h1>Rangliste</h1><p id="rankCount">Wer hat die meisten XP?</p></div></div>
+    <div class="podium" id="podium"></div>
+    <section>
+      <h2>📜 Alle Bürger</h2>
       <div class="card">
-        <input class="filter" id="filter" placeholder="In der Liste suchen …" aria-label="Rangliste filtern">
-        <div class="scroll" id="rankWrap"><table><tbody id="rank"></tbody></table></div>
+        <input class="filter" id="filter" placeholder="🔎  In der Liste suchen …" aria-label="Rangliste filtern">
+        <div class="rlist" id="rank"></div>
         <button class="btn ghost more" id="more">Alle anzeigen</button>
       </div>
-    </div>
-    <div>
-      <h2>📡 Live aus der Stadt</h2>
-      <div class="card"><ul class="feed" id="feed"></ul></div>
-    </div>
-  </section>
+    </section>
+  </div>
 
-  <section>
-    <h2>🎮 So machst du mit</h2>
-    <div class="how">
-      <div class="card"><div class="em">⛺</div><h3>Eigenes Zelt</h3><p>Schreib im LIVE einfach <b>haus</b> in den Chat, folg dem Kanal oder gib 50 Likes – dann zieht dein Zelt in die Stadt.</p></div>
-      <div class="card"><div class="em">🎁</div><h3>Haus vergrößern</h3><p>Jedes Geschenk bringt XP für dein Haus. Mit genug XP wird automatisch die nächste Stufe gebaut.</p></div>
-      <div class="card"><div class="em">🏁</div><h3>Kart-Rennen</h3><p>Alle 10 Minuten startet ein Rennen. Schreib <b>rennen</b> in den Chat – der Sieger bekommt ein Gratis-Upgrade.</p></div>
-      <div class="card"><div class="em">☢️</div><h3>Atombombe</h3><p>Bei jeweils 2.500 Likes fällt die Bombe – und ein aktiver Zuschauer gewinnt ein Gratis-Upgrade.</p></div>
-      <div class="card"><div class="em">👑</div><h3>Vizebürgermeister</h3><p>Wer die meisten XP hat, wird Vizebürgermeister und bekommt eine Statue im Stadtzentrum.</p></div>
-      <div class="card"><div class="em">💎</div><h3>VIP-Welt</h3><p>Nach dem höchsten Haus fliegt die Kamera durchs Portal in die VIP-Welt mit riesigen Villen.</p></div>
-    </div>
-  </section>
+  <!-- ============ HÄUSER ============ -->
+  <div class="view" id="v-haus" data-tab="haus">
+    <div class="vhead" style="--a1:#4ade80;--a2:#1f9d5b"><div class="vi">🏘️</div><div><h1>Alle Häuser</h1><p>31 Stufen in der Stadt + 5 VIP-Villen. Tipp auf ein Haus, um es groß zu sehen.</p></div></div>
+    <div class="tabs2" id="groups"></div>
+    <div id="levels"></div>
+  </div>
 
-  <section id="stufen">
-    <h2>🏠 Alle Hausstufen <small>Tipp auf ein Haus, um es groß zu sehen</small></h2>
-    <div class="levels" id="levels"></div>
-  </section>
+  <!-- ============ MITMACHEN ============ -->
+  <div class="view" id="v-mit" data-tab="mit">
+    <div class="vhead" style="--a1:#5ab0ff;--a2:#3d6bff"><div class="vi">🎮</div><div><h1>So machst du mit</h1><p>Alles passiert im TikTok-LIVE – du brauchst kein Minecraft.</p></div></div>
+    <div class="steps" id="steps">
+      <div class="step" style="--sc:#9aa4b2"><div class="sn">⛺</div><div class="card sb"><h3>Eigenes Zelt <span class="tag">GRATIS</span></h3><p>Schreib im LIVE einfach <span class="kw">haus</span> in den Chat, folg dem Kanal oder gib 50 Likes – dann zieht dein Zelt in die Stadt.</p></div></div>
+      <div class="step" style="--sc:#ffb000"><div class="sn">🎁</div><div class="card sb"><h3>Haus vergrößern <span class="tag">XP</span></h3><p>Jedes Geschenk bringt XP für dein Haus. Mit genug XP wird automatisch die nächste Stufe gebaut – live vor allen Zuschauern.</p></div></div>
+      <div class="step" style="--sc:#4ade80"><div class="sn">🏁</div><div class="card sb"><h3>Kart-Rennen <span class="tag">ALLE 10 MIN</span></h3><p>Schreib <span class="kw">rennen</span> in den Chat, wenn das Rennen startet. Der Sieger bekommt ein Gratis-Upgrade.</p></div></div>
+      <div class="step" style="--sc:#ff5a5f"><div class="sn">☢️</div><div class="card sb"><h3>Atombombe <span class="tag">2.500 LIKES</span></h3><p>Bei jeweils 2.500 Likes fällt die Bombe – und ein aktiver Zuschauer gewinnt ein Gratis-Upgrade.</p></div></div>
+      <div class="step" style="--sc:#ffd24a"><div class="sn">👑</div><div class="card sb"><h3>Vizebürgermeister <span class="tag">PLATZ 1</span></h3><p>Wer die meisten XP hat, wird Vizebürgermeister und bekommt eine eigene Statue im Stadtzentrum.</p></div></div>
+      <div class="step" style="--sc:#c77dff"><div class="sn">💎</div><div class="card sb"><h3>VIP-Welt <span class="tag">AB 5.000 XP</span></h3><p>Nach dem höchsten Haus fliegt die Kamera durchs Portal in die VIP-Welt mit riesigen Villen.</p></div></div>
+    </div>
+  </div>
+
+  <!-- ============ FRAGEN ============ -->
+  <div class="view" id="v-faq" data-tab="faq">
+    <div class="vhead" style="--a1:#c77dff;--a2:#8b5cf6"><div class="vi">💬</div><div><h1>Fragen &amp; Rüdiger</h1><p>Alles, was du wissen musst – und wer hier eigentlich regiert.</p></div></div>
+    <div class="card rcard">
+      <div class="rp"><img src="ruediger.webp" alt="Rizzler Rüdiger"></div>
+      <div>
+        <h2>Rizzler Rüdiger <small>KI-Bürgermeister</small></h2>
+        <p>Rüdiger ist der KI-Bürgermeister von Sigmahausen. Er spricht mit KI-Stimme, kommentiert im LIVE alles, was in der Stadt passiert, und antwortet auf den Chat – mit ordentlich Sigma-Aura.</p>
+        <div class="quote" id="rQuote">…</div>
+      </div>
+    </div>
+    <section>
+      <h2>❓ Häufige Fragen</h2>
+      <div class="faq" id="faq">
+        <div class="qa"><button><span class="qi">🔎</span>Ich finde meinen Namen nicht.<span class="chev">▾</span></button><div class="ans"><div><p>Gib deinen TikTok-Namen ohne @ ein, so wie er in deinem Profil steht. Neue Häuser tauchen hier kurz nach dem Einzug auf – schreib im LIVE <b>haus</b> in den Chat, falls du noch keins hast.</p></div></div></div>
+        <div class="qa"><button><span class="qi">⚡</span>Wie aktuell ist die Seite?<span class="chev">▾</span></button><div class="ans"><div><p>Ziemlich aktuell: Die Zahlen kommen direkt aus dem Spiel und werden während des LIVEs etwa jede Minute neu hochgeladen. Die Seite lädt sie von selbst nach.</p></div></div></div>
+        <div class="qa"><button><span class="qi">⬆️</span>Wie bekomme ich ein größeres Haus?<span class="chev">▾</span></button><div class="ans"><div><p>Mit Geschenken sammelst du XP. Sind genug XP zusammen, wird automatisch die nächste Hausstufe gebaut. Gratis-Upgrades gibt es beim Kart-Rennen und bei der Atombombe.</p></div></div></div>
+        <div class="qa"><button><span class="qi">💎</span>Was ist die VIP-Welt?<span class="chev">▾</span></button><div class="ans"><div><p>Wer das höchste Haus der Stadt (Goldene Stadtkrone) überholt, zieht in die VIP-Welt um. Dort gibt es fünf riesige Villen – ganz oben wartet der Galaxie-Thron.</p></div></div></div>
+        <div class="qa"><button><span class="qi">🤖</span>Ist Rüdiger echt?<span class="chev">▾</span></button><div class="ans"><div><p>Nein – Rüdiger ist eine KI-Figur. Seine Stimme ist KI-generiert und er reagiert automatisch auf das, was im LIVE passiert.</p></div></div></div>
+        <div class="qa"><button><span class="qi">🔒</span>Datenschutz<span class="chev">▾</span></button><div class="ans"><div><p>Diese Seite setzt keine Cookies und nutzt keine Tracker. Tippst du auf „Merken“, speichert nur dein eigenes Gerät, welches Haus deins ist – mit „Vergessen“ ist es wieder weg. Die Seite liegt bei GitHub Pages, die Stadtdaten werden von GitHub geladen; dabei wird technisch deine IP-Adresse verarbeitet. Gezeigt werden nur TikTok-Name, Haus, Stufe und XP – unpassende Namen werden ausgeblendet.</p></div></div></div>
+      </div>
+    </section>
+  </div>
 </main>
+
+<footer>
+  <div class="wrap">
+    Sigmahausen läuft im TikTok-LIVE<span id="tt"></span>. Angezeigt werden nur TikTok-Name, Haus, Stufe und XP. Unpassende Namen werden ausgeblendet.
+    <div class="legal">SIGMAHAUSEN ist ein Fan-Projekt auf Basis von Minecraft. Kein offizielles Minecraft-Produkt – nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden.</div>
+  </div>
+</footer>
+
+<nav class="dock" id="dock" aria-label="Bereiche">
+  <i class="glider" id="glider"></i>
+  <button data-go="start" style="--tc:#ffb000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Start</button>
+  <button data-go="rang" style="--tc:#ffd24a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Rangliste</button>
+  <button data-go="haus" style="--tc:#4ade80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V11l5-4 5 4v10"/><path d="M14 21V7l4-3 4 3v14"/><path d="M8 15h2"/></svg>Häuser</button>
+  <button data-go="mit" style="--tc:#5ab0ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg>Mitmachen</button>
+  <button data-go="faq" style="--tc:#c77dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10 10a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 15.5h.01"/></svg>Fragen</button>
+</nav>
 
 <div class="rudi" id="rudi">
   <div class="rudi-av" id="rudiAv" title="Rizzler Rüdiger">
@@ -320,16 +601,9 @@
     <div id="mImgWrap" class="hx"><img id="mImg" alt=""></div>
     <div class="meta" id="mXp"></div>
     <div class="need" id="mNeed"></div>
-    <div class="nav"><button class="btn ghost" id="mPrev">← Vorherige</button><button class="btn ghost" id="mNext">Nächste →</button></div>
+    <div class="mnav"><button class="btn ghost" id="mPrev">← Vorherige</button><button class="btn ghost" id="mNext">Nächste →</button></div>
   </div>
 </div>
-
-<footer>
-  <div class="wrap">
-    Sigmahausen läuft im TikTok-LIVE<span id="tt"></span>. Die Zahlen kommen direkt aus dem Spiel und sind höchstens ein paar Minuten alt.<br>
-    Angezeigt werden nur TikTok-Name, Haus, Stufe und XP. Unpassende Namen werden ausgeblendet.
-  </div>
-</footer>
 
 <script>
 (() => {
@@ -347,8 +621,9 @@
   const TEST = params.get("data");
   const SLEEP_AFTER = 6 * 60 * 1000;     // so lange ohne neue Daten = Stadt schläft
   const LS = "sigmahausen-me";
+  const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  let data = null, useRaw = false, showAll = false, me = null;
+  let data = null, useRaw = false, showAll = false, me = null, loadedAt = 0;
   try { me = localStorage.getItem(LS); } catch (e) {}
 
   const $ = (id) => document.getElementById(id);
@@ -370,6 +645,74 @@
 
   if (TIKTOK) $("tt").innerHTML = ` bei <a href="https://www.tiktok.com/@${esc(TIKTOK)}" target="_blank" rel="noopener">@${esc(TIKTOK)}</a>`;
 
+  // ---------- Hintergrund: schwebende Blöcke ----------
+  if (!REDUCED) {
+    const cols = ["#ffb000", "#4ade80", "#c77dff", "#5ab0ff", "#ff7a00", "#8b6b4a"];
+    let html = "";
+    for (let i = 0; i < 16; i++) {
+      const s = 8 + ((i * 7) % 16);
+      html += `<i class="cube" style="--x:${(i * 61) % 100}%;--s:${s}px;--c:${cols[i % cols.length]};--t:${18 + ((i * 5) % 16)}s;--dl:-${(i * 2.3).toFixed(1)}s;--rot:${i % 2 ? 360 : -300}deg"></i>`;
+    }
+    $("bg").insertAdjacentHTML("beforeend", html);
+  }
+  addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 10), { passive: true });
+
+  // ---------- Bereiche (Leiste unten) ----------
+  const TABS = ["start", "rang", "haus", "mit", "faq"];
+  const HASH = { start: "", rang: "rangliste", haus: "haeuser", mit: "mitmachen", faq: "fragen" };
+  let cur = null;
+  function moveGlider() {
+    const b = $("dock").querySelector(`[data-go="${cur}"]`);
+    if (!b) return;
+    const g = $("glider");
+    g.style.width = b.offsetWidth + "px";
+    g.style.transform = `translateX(${b.offsetLeft - 6}px)`;
+    g.style.setProperty("--tc", b.style.getPropertyValue("--tc"));
+  }
+  function go(tab, opts = {}) {
+    if (!TABS.includes(tab)) tab = "start";
+    const prev = cur;
+    if (prev === tab && !opts.force) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+    cur = tab;
+    const dir = prev ? (TABS.indexOf(tab) > TABS.indexOf(prev) ? "fromR" : "fromL") : "";
+    document.querySelectorAll(".view").forEach((v) => {
+      const on = v.dataset.tab === tab;
+      v.classList.remove("on", "fromL", "fromR");
+      if (on) { void v.offsetWidth; v.classList.add("on"); if (dir) v.classList.add(dir); }
+    });
+    $("dock").querySelectorAll("button").forEach((b) => { b.classList.toggle("on", b.dataset.go === tab); b.setAttribute("aria-current", b.dataset.go === tab ? "page" : "false"); });
+    moveGlider();
+    if (!opts.keepScroll) window.scrollTo({ top: 0, behavior: prev ? "instant" : "auto" });
+    if (!opts.noHash) { const h = HASH[tab]; history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); }
+    // Inhalte der neuen Ansicht frisch einblenden
+    requestAnimationFrame(() => {
+      const v = $("v-" + tab);
+      v.querySelectorAll(".reveal").forEach((el) => { el.classList.remove("in"); io && (io.unobserve(el), io.observe(el)); });
+      if (tab === "rang") { $("podium").classList.remove("in"); setTimeout(() => $("podium").classList.add("in"), 250); }
+      if (tab === "mit") { $("steps").classList.remove("in"); setTimeout(() => $("steps").classList.add("in"), 300); }
+    });
+    if (tab === "rang") { $("dock").querySelector(".badge2")?.classList.remove("show"); }
+  }
+  $("dock").querySelectorAll("button").forEach((b) => b.addEventListener("click", (e) => {
+    const r = b.getBoundingClientRect(), s = document.createElement("span"), d = Math.max(r.width, r.height);
+    s.className = "ripple"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+    b.appendChild(s); setTimeout(() => s.remove(), 650);
+    go(b.dataset.go);
+  }));
+  $("logo").onclick = () => go("start");
+  addEventListener("resize", moveGlider);
+  const fromHash = () => { const h = location.hash.slice(1); return Object.keys(HASH).find((k) => HASH[k] === h && h) || "start"; };
+  addEventListener("hashchange", () => go(fromHash(), { noHash: true }));
+  // Wischen am Handy: links/rechts = nächster Bereich
+  let tx = 0, ty = 0, tOk = false;
+  $("main").addEventListener("touchstart", (e) => { const t = e.touches[0]; tx = t.clientX; ty = t.clientY; tOk = !e.target.closest(".parade, .tabs2, input, .modal"); }, { passive: true });
+  $("main").addEventListener("touchend", (e) => {
+    if (!tOk) return;
+    const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+    if (Math.abs(dx) > 80 && Math.abs(dy) < 50) { const i = TABS.indexOf(cur) + (dx < 0 ? 1 : -1); if (i >= 0 && i < TABS.length) go(TABS[i]); }
+  }, { passive: true });
+
+  // ---------- Daten laden ----------
   async function load() {
     try {
       let res;
@@ -381,6 +724,7 @@
       } else res = await fetch(RAW + "?t=" + Date.now(), { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       data = await res.json();
+      loadedAt = Date.now();
       render();
     } catch (e) {
       if (!data) { $("status").textContent = "Stadt gerade nicht erreichbar"; $("dot").className = "dot sleep"; }
@@ -391,6 +735,15 @@
   const imgOf = (h) => h.vip > 0 ? `houses/vip${h.vip}.webp` : `houses/lv${h.lv}.webp`;
   // Stufe -> Effekt-Klasse: günstige Häuser schlicht, teure mit immer mehr Glanz
   const tierOf = (lv, vip) => vip > 0 ? 5 : lv >= 28 ? 4 : lv >= 21 ? 3 : lv >= 13 ? 2 : lv >= 6 ? 1 : 0;
+  const GROUPS = [
+    { t: 0, name: "Einsteiger", icon: "⛺", c: "#9aa4b2" },
+    { t: 1, name: "Aufsteiger", icon: "🏡", c: "#5ab0ff" },
+    { t: 2, name: "Wohlstand", icon: "🏛️", c: "#4ade80" },
+    { t: 3, name: "Luxus", icon: "🏰", c: "#ffb000" },
+    { t: 4, name: "Legendär", icon: "👑", c: "#ffd24a" },
+    { t: 5, name: "VIP-Welt", icon: "💎", c: "#c77dff" },
+  ];
+  let group = -1;
   const colorOf = (lv, vip) => vip > 0 ? "#c77dff" : ((data.levels.find((l) => l.lv === lv) || {}).c || "#ffb000");
   function hx(src, lv, vip, cls = "", attrs = "") {
     const t = tierOf(lv, vip);
@@ -411,41 +764,71 @@
   function openStep(key) {
     const all = steps();
     mIdx = Math.max(0, all.findIndex((x) => x.key === key));
-    showStep();
+    showStep(true);
     $("modal").classList.add("open");
   }
-  function showStep() {
-    const all = steps(), st = all[mIdx];
-    $("mStep").textContent = st.step;
-    $("mTitle").textContent = st.name;
-    $("mImg").src = st.img; $("mImg").alt = st.name;
-    const mw = $("mImgWrap"), t = tierOf(st.lv, st.vip);
-    mw.className = "hx t" + t; mw.style.setProperty("--gc", colorOf(st.lv, st.vip));
-    mw.querySelectorAll(".sp").forEach((e) => e.remove());
-    const n = t >= 5 ? 8 : t >= 4 ? 6 : t >= 3 ? 4 : 0;
-    for (let i = 0; i < n; i++) { const e = document.createElement("i"); e.className = "sp";
-      e.style.cssText = `left:${8 + ((i * 37) % 84)}%;top:${6 + ((i * 53) % 80)}%;animation-delay:-${(i * 0.6).toFixed(1)}s`; mw.prepend(e); }
-    $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug: schreib „haus“ in den Chat (oder folgen / 50 Likes)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
-    const mine = me ? rankOf(me) : null;
-    let need = "";
-    if (mine) {
-      const reached = st.vip ? mine.h.vip >= st.vip : (mine.h.vip > 0 || mine.h.lv >= st.lv);
-      need = reached ? "✅ Hast du schon erreicht!" : `Dir fehlen noch ${fmt(Math.max(0, st.xp - mine.h.xp))} XP`;
-    }
-    $("mNeed").textContent = need;
-    $("mPrev").disabled = mIdx === 0; $("mNext").disabled = mIdx === all.length - 1;
-    $("mPrev").style.opacity = mIdx === 0 ? .4 : 1; $("mNext").style.opacity = mIdx === all.length - 1 ? .4 : 1;
+  function showStep(first) {
+    const all = steps(), st = all[mIdx], mw = $("mImgWrap");
+    const apply = () => {
+      $("mStep").textContent = st.step;
+      $("mTitle").textContent = st.name;
+      $("mImg").src = st.img; $("mImg").alt = st.name;
+      const t = tierOf(st.lv, st.vip);
+      mw.className = "hx t" + t; mw.style.setProperty("--gc", colorOf(st.lv, st.vip));
+      mw.querySelectorAll(".sp").forEach((e) => e.remove());
+      const n = t >= 5 ? 8 : t >= 4 ? 6 : t >= 3 ? 4 : 0;
+      for (let i = 0; i < n; i++) { const e = document.createElement("i"); e.className = "sp";
+        e.style.cssText = `left:${8 + ((i * 37) % 84)}%;top:${6 + ((i * 53) % 80)}%;animation-delay:-${(i * 0.6).toFixed(1)}s`; mw.prepend(e); }
+      $("mXp").textContent = st.lv === 1 && !st.vip ? "Gibt es gratis zum Einzug: schreib „haus“ in den Chat (oder folgen / 50 Likes)" : `ab ${fmt(st.xp)} XP` + (st.vip ? " · in der VIP-Welt" : "");
+      const mine = me ? rankOf(me) : null;
+      let need = "";
+      if (mine) {
+        const reached = st.vip ? mine.h.vip >= st.vip : (mine.h.vip > 0 || mine.h.lv >= st.lv);
+        need = reached ? "✅ Hast du schon erreicht!" : `Dir fehlen noch ${fmt(Math.max(0, st.xp - mine.h.xp))} XP`;
+      }
+      $("mNeed").textContent = need;
+      $("mPrev").disabled = mIdx === 0; $("mNext").disabled = mIdx === all.length - 1;
+      $("mPrev").style.opacity = mIdx === 0 ? .4 : 1; $("mNext").style.opacity = mIdx === all.length - 1 ? .4 : 1;
+    };
+    if (first || REDUCED) { apply(); return; }
+    mw.classList.add("swap");
+    setTimeout(() => { apply(); requestAnimationFrame(() => mw.classList.remove("swap")); }, 160);
   }
-  $("mx").onclick = () => $("modal").classList.remove("open");
-  $("modal").onclick = (e) => { if (e.target.id === "modal") $("modal").classList.remove("open"); };
+  const closeModal = () => $("modal").classList.remove("open");
+  $("mx").onclick = closeModal;
+  $("modal").onclick = (e) => { if (e.target.id === "modal") closeModal(); };
   $("mPrev").onclick = () => { if (mIdx > 0) { mIdx--; showStep(); } };
   $("mNext").onclick = () => { if (mIdx < steps().length - 1) { mIdx++; showStep(); } };
   document.addEventListener("keydown", (e) => {
     if (!$("modal").classList.contains("open")) return;
-    if (e.key === "Escape") $("modal").classList.remove("open");
+    if (e.key === "Escape") closeModal();
     if (e.key === "ArrowLeft") $("mPrev").onclick();
     if (e.key === "ArrowRight") $("mNext").onclick();
   });
+  // Wischen im Großbild
+  let mx0 = 0;
+  $("modal").addEventListener("touchstart", (e) => (mx0 = e.touches[0].clientX), { passive: true });
+  $("modal").addEventListener("touchend", (e) => { const dx = e.changedTouches[0].clientX - mx0; if (Math.abs(dx) > 60) (dx < 0 ? $("mNext") : $("mPrev")).onclick(); }, { passive: true });
+
+  // ---------- Zahlen hochzählen ----------
+  function countUp(root) {
+    root.querySelectorAll("[data-count]").forEach((el) => {
+      const to = Number(el.dataset.count), from = Number(el.dataset.from || 0);
+      if (REDUCED || to === from) { el.textContent = fmt(to); return; }
+      const t0 = performance.now(), dur = 1100;
+      const step = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = fmt(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function renderParade() {
+    if ($("paradeTrack").dataset.done) return;
+    const all = steps();
+    const one = all.map((s) => `<div class="ph" data-k="${s.key}"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><span>${esc(s.name)}</span></div>`).join("");
+    $("paradeTrack").innerHTML = one + one;
+    $("paradeTrack").dataset.done = 1;
+    $("paradeTrack").querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => openStep(el.dataset.k)));
+  }
 
   function renderShowcase() {
     const best = data.houses.reduce((a, h) => (!a || (h.vip > a.vip) || (h.vip === a.vip && h.lv > a.lv) || (h.vip === a.vip && h.lv === a.lv && h.xp > a.xp) ? h : a), null);
@@ -490,13 +873,15 @@
     const box = $("me");
     if (!name) { box.classList.remove("show"); return; }
     const f = rankOf(name, true);
-    box.classList.add("show");
+    box.classList.remove("show"); void box.offsetWidth; box.classList.add("show");
     if (!f) {
-      box.innerHTML = `<div class="nf">😕 <b>@${esc(name)}</b> wohnt noch nicht in Sigmahausen. Komm in den LIVE und schreib einfach <b>haus</b> in den Chat – dann bekommst du dein Zelt!</div>`;
+      box.style.removeProperty("--mc");
+      box.innerHTML = `<div class="nf">😕 <b>@${esc(name)}</b> wohnt noch nicht in Sigmahausen. Komm in den LIVE und schreib einfach <span class="kw">haus</span> in den Chat – dann bekommst du dein Zelt!</div>`;
       return;
     }
     const h = f.h, nx = nextLevel(h);
     const saved = me && norm(me) === norm(h.n);
+    box.style.setProperty("--mc", h.c);
     let bar = "";
     if (nx) {
       const p = Math.max(0, Math.min(100, ((h.xp - nx.from) / Math.max(1, nx.to - nx.from)) * 100));
@@ -512,62 +897,119 @@
         <div class="me-actions">${saved ? '<button class="btn ghost" id="forget">Vergessen</button>' : '<button class="btn ghost" id="save">⭐ Merken</button>'}</div>
       </div>${bar}</div>${hx(imgOf(h), h.lv, h.vip, "", 'class="me-img" id="meImg"')}</div>`;
     $("meImg").onclick = () => openStep(h.vip ? "vip" + h.vip : "lv" + h.lv);
-    requestAnimationFrame(() => box.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w)));
+    setTimeout(() => box.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w)), 200);
     const sv = $("save"), fg = $("forget");
-    if (sv) sv.onclick = () => { me = h.n; try { localStorage.setItem(LS, me); } catch (e) {} renderMe(h.n); renderLevels(); };
-    if (fg) fg.onclick = () => { me = null; try { localStorage.removeItem(LS); } catch (e) {} renderMe(h.n); renderLevels(); };
+    if (sv) sv.onclick = () => { me = h.n; try { localStorage.setItem(LS, me); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); };
+    if (fg) fg.onclick = () => { me = null; try { localStorage.removeItem(LS); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); };
   }
 
+  let prevStats = {};
   function renderStats() {
     const c = data.city || {};
     const best = c.highest > 31 ? "VIP " + (c.highest - 31) : "Stufe " + (c.highest || 0);
+    const num = (k, v) => `<b data-count="${v || 0}" data-from="${prevStats[k] ?? 0}">${fmt(prevStats[k] ?? 0)}</b>`;
     const tiles = [
-      ["🏠", fmt(c.count), "Häuser", ""],
-      ["✨", fmt(c.newToday), "neue Häuser heute", ""],
-      ["⬆️", fmt(c.upgradesToday), "Upgrades heute", ""],
-      ["🏆", best, "größtes Haus", c.biggest ? "@" + c.biggest : ""],
-      ["🏛️", esc(c.center || "–"), "Stadtzentrum", c.centerNext ? `${c.centerNext} ab ${c.centerAt} Häusern` : "voll ausgebaut"],
+      ["🏠", num("count", c.count), "Häuser", ""],
+      ["✨", num("newToday", c.newToday), "neue Häuser heute", ""],
+      ["⬆️", num("up", c.upgradesToday), "Upgrades heute", ""],
+      ["🏆", `<b>${esc(best)}</b>`, "größtes Haus", c.biggest ? "@" + c.biggest : ""],
+      ["🏛️", `<b>${esc(c.center || "–")}</b>`, "Stadtzentrum", c.centerNext ? `${c.centerNext} ab ${c.centerAt} Häusern` : "voll ausgebaut"],
     ];
-    let html = tiles.map(([i, v, l, s]) => `<div class="stat"><span>${i} ${l}</span><b>${v}</b>${s ? `<span class="sub">${esc(s)}</span>` : ""}</div>`).join("");
+    const html = tiles.map(([i, v, l, s]) => `<div class="stat"><span class="si">${i}</span><span>${i} ${l}</span>${v}${s ? `<span class="sub">${esc(s)}</span>` : ""}</div>`).join("");
+    const key = JSON.stringify([c.count, c.newToday, c.upgradesToday, best, c.biggest, c.center, c.centerNext]);
+    if ($("stats").dataset.h !== key) { $("stats").dataset.h = key; $("stats").innerHTML = html; countUp($("stats")); watchReveal($("stats")); }
+    prevStats = { count: c.count, newToday: c.newToday, up: c.upgradesToday };
+    // Hero-Infos
+    $("pills").innerHTML = `<span class="pill-i" data-go="rang">🏠 <b>${fmt(c.count)}</b> Häuser</span>` +
+      (c.likesPer ? `<span class="pill-i" data-go="mit">☢️ <b>${fmt(Math.max(0, c.likesPer - c.likes))}</b> Likes bis zur Bombe</span>` : "") +
+      (data.houses[0] ? `<span class="pill-i" data-go="rang">👑 <b>@${esc(data.houses[0].n)}</b> führt</span>` : "");
+    $("pills").querySelectorAll("[data-go]").forEach((p) => (p.onclick = () => go(p.dataset.go)));
+    renderNext();
+  }
+
+  function raceLeft() {
+    const c = data && data.city;
+    if (!c || c.raceIn == null) return null;
+    return Math.round(c.raceIn - (Date.now() - (data.updated || loadedAt)) / 1000);
+  }
+  function renderNext() {
+    if (!data) return;
+    const c = data.city || {}, asleep = Date.now() - (data.updated || 0) > SLEEP_AFTER;
+    const left = raceLeft();
+    if (asleep) { $("raceT").textContent = "Pause"; $("raceL").textContent = "Rennen gibt es, sobald wir live sind"; }
+    else if (left == null) { $("raceT").textContent = "alle 10 Min."; $("raceL").textContent = "Kart-Rennen – schreib rennen in den Chat"; }
+    else if (left > 0) { $("raceT").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; $("raceL").textContent = "bis zum nächsten Kart-Rennen"; }
+    else { $("raceT").textContent = "Gleich!"; $("raceL").textContent = "Das Rennen startet – schreib rennen in den Chat"; }
     if (c.likesPer) {
       const p = Math.min(100, (c.likes / c.likesPer) * 100);
-      html += `<div class="stat"><span>☢️ Atombombe</span><b>${fmt(c.likes)}<small style="font-size:14px;color:var(--muted)"> / ${fmt(c.likesPer)}</small></b><div class="mini"><i style="width:${p}%"></i></div></div>`;
-    }
-    if ($("stats").dataset.h !== html) { $("stats").dataset.h = html; $("stats").innerHTML = html; }
+      $("bombT").innerHTML = `<b>${fmt(c.likes)}</b> / ${fmt(c.likesPer)} Likes`;
+      $("bombBar").style.width = p + "%";
+      $("nextBox").classList.toggle("hot", p >= 85);
+    } else $("nextBox").querySelector(".bomb").style.display = "none";
   }
 
+  function rowHtml(h, r, i) {
+    return `<div class="row ${me && norm(me) === norm(h.n) ? "hl" : ""}" data-n="${esc(h.n)}" style="--i:${Math.min(i, 20)}">
+      <span class="rk">${r}</span>${hx(imgOf(h), h.lv, h.vip, "th", 'loading="lazy"')}
+      <div class="mid"><div class="nm">${esc(h.n)}${h.vice ? " 👑" : ""}</div><div class="hs"><i class="sw" style="background:${esc(h.c)}"></i>${esc(h.h)}</div></div>
+      <span class="xp">${fmt(h.xp)} <small>XP</small></span></div>`;
+  }
   function renderRank() {
+    if (!data) return;
     const q = norm($("filter").value);
     let list = data.houses.map((h, i) => ({ h, r: i + 1 }));
+    $("rankCount").textContent = `${fmt(data.houses.length)} Bürger · sortiert nach XP`;
+    // Podest
+    const top = data.houses.slice(0, 3);
+    const pod = [1, 0, 2].map((i) => top[i] ? `<div class="pod p${i + 1} ${me && norm(me) === norm(top[i].n) ? "me-hl" : ""}" data-n="${esc(top[i].n)}">
+        <span class="crown">${i === 0 ? "👑" : ""}</span>${hx(imgOf(top[i]), top[i].lv, top[i].vip, "", 'loading="lazy"')}
+        <div class="pn">@${esc(top[i].n)}</div><div class="px">${fmt(top[i].xp)} XP</div><div class="ped">${i + 1}</div></div>` : "<div></div>").join("");
+    if ($("podium").dataset.h !== pod) { $("podium").dataset.h = pod; $("podium").innerHTML = pod; if (cur === "rang") requestAnimationFrame(() => $("podium").classList.add("in")); }
     if (q) list = list.filter((x) => norm(x.h.n).includes(q));
+    else list = list.slice(3);
     const total = list.length;
-    if (!showAll && !q) list = list.slice(0, 10);
-    $("rankCount").textContent = `${fmt(data.houses.length)} Häuser`;
-    $("rank").innerHTML = list.length ? list.map(({ h, r }) => `<tr class="${me && norm(me) === norm(h.n) ? "hl" : ""}" data-n="${esc(h.n)}" style="cursor:pointer">
-        <td class="rank ${r <= 3 ? "r" + r : ""}">${r <= 3 ? ["🥇", "🥈", "🥉"][r - 1] : r}</td>
-        <td><div class="nm">${esc(h.n)}${h.vice ? " 👑" : ""}</div><div class="hs"><i class="sw" style="background:${esc(h.c)}"></i>${esc(h.h)}</div></td>
-        <td class="xp">${fmt(h.xp)} XP</td></tr>`).join("") : `<tr><td class="empty">Niemand gefunden.</td></tr>`;
-    $("more").style.display = !q && data.houses.length > 10 ? "" : "none";
-    $("more").textContent = showAll ? "Nur Top 10" : `Alle ${fmt(total)} anzeigen`;
-    $("rank").querySelectorAll("tr[data-n]").forEach((tr) => (tr.onclick = () => { $("q").value = tr.dataset.n; renderMe(tr.dataset.n); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+    if (!showAll && !q) list = list.slice(0, 12);
+    const html = list.length ? list.map(({ h, r }, i) => rowHtml(h, r, i)).join("") : `<div class="empty">${q ? "Niemand gefunden." : "Noch keine weiteren Bürger."}</div>`;
+    if ($("rank").dataset.h !== html) { $("rank").dataset.h = html; $("rank").innerHTML = html; }
+    $("more").style.display = !q && total > 12 ? "" : "none";
+    $("more").textContent = showAll ? "Weniger anzeigen" : `Alle ${fmt(total + 3)} anzeigen`;
+    document.querySelectorAll("#rank .row, #podium .pod").forEach((el) => (el.onclick = () => showPerson(el.dataset.n)));
   }
+  function showPerson(n) { go("start"); $("q").value = n; renderMe(n); setTimeout(() => $("me").scrollIntoView({ behavior: "smooth", block: "center" }), 80); }
 
+  let feedTop = 0;
   function renderFeed() {
     const f = data.feed || [];
-    $("feed").innerHTML = f.length ? f.slice(0, 25).map((e) => `<li><span class="ic">${esc(e.i)}</span><span class="tx">${esc(e.x)}</span><span class="tm">${ago(e.t)}</span></li>`).join("")
+    const newest = f[0] ? f[0].t : 0;
+    $("feed").innerHTML = f.length ? f.slice(0, 12).map((e, i) => `<li class="${feedTop && e.t > feedTop ? "new" : ""}" style="--i:${i}"><span class="ic">${esc(e.i)}</span><span class="tx">${esc(e.x)}</span><span class="tm">${ago(e.t)}</span></li>`).join("")
       : `<li class="empty">Noch nichts passiert – im nächsten LIVE geht's los.</li>`;
+    feedTop = newest;
   }
 
-  function renderLevels() {
+  function renderGroups() {
+    const counts = GROUPS.map((g) => g.t === 5 ? data.vip.length : data.levels.filter((l) => tierOf(l.lv, 0) === g.t).length);
+    const html = `<button data-g="-1" style="--tc:#ffb000" class="${group === -1 ? "on" : ""}">✨ Alle <small>${data.levels.length + data.vip.length}</small></button>` +
+      GROUPS.map((g, i) => `<button data-g="${g.t}" style="--tc:${g.c}" class="${group === g.t ? "on" : ""}">${g.icon} ${g.name} <small>${counts[i]}</small></button>`).join("");
+    $("groups").innerHTML = html;
+    $("groups").querySelectorAll("button").forEach((b) => (b.onclick = () => { group = Number(b.dataset.g); renderGroups(); renderLevels(true); }));
+  }
+  function renderLevels(force) {
     if (!data) return;
     const mine = me ? rankOf(me) : null;
-    const lv = data.levels.map((l) => `<div class="lv reveal t${tierOf(l.lv, 0)} ${mine && !mine.h.vip && mine.h.lv === l.lv ? "mine" : ""}" style="--d:${((l.lv - 1) % 4) * 0.06}s" data-k="lv${l.lv}">${hx(`houses/lv${l.lv}.webp`, l.lv, 0, "", 'loading="lazy"')}
-      <div class="t"><b>${l.lv} · ${esc(l.h)}</b><span>${l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP"}</span></div></div>`).join("");
-    const vip = data.vip.map((v) => `<div class="lv vip reveal t5 ${mine && mine.h.vip === v.v ? "mine" : ""}" style="--d:${((v.v - 1) % 4) * 0.06}s" data-k="vip${v.v}">${hx(`houses/vip${v.v}.webp`, data.levels.length, v.v, "", 'loading="lazy"')}
-      <div class="t"><b>V${v.v} · ${esc(v.h)}</b><span>ab ${fmt(v.xp)} XP · VIP-Welt</span></div></div>`).join("");
-    if ($("levels").dataset.h === lv + vip) return;
-    $("levels").dataset.h = lv + vip;
-    $("levels").innerHTML = lv + vip;
+    const card = (key, img, lv, vip, title, sub, num, numC, i) => `<div class="lv t${tierOf(lv, vip)} ${vip ? "vip" : ""} ${mine && ((vip && mine.h.vip === vip) || (!vip && !mine.h.vip && mine.h.lv === lv)) ? "mine" : ""}" style="--lc:${numC};--d:${(i % 6) * 0.05}s" data-k="${key}">
+      <span class="num" style="background:${numC};color:${textOn(numC)}">${num}</span>${hx(img, lv, vip, "", 'loading="lazy"')}<b>${esc(title)}</b><span>${sub}</span></div>`;
+    let html = "";
+    for (const g of GROUPS) {
+      if (group !== -1 && group !== g.t) continue;
+      let items;
+      if (g.t === 5) items = data.vip.map((v, i) => card("vip" + v.v, `houses/vip${v.v}.webp`, data.levels.length, v.v, v.h, `ab ${fmt(v.xp)} XP`, "V" + v.v, "#c77dff", i));
+      else items = data.levels.filter((l) => tierOf(l.lv, 0) === g.t).map((l, i) => card("lv" + l.lv, `houses/lv${l.lv}.webp`, l.lv, 0, l.h, l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP", l.lv, l.c, i));
+      if (!items.length) continue;
+      html += `<div class="tgroup" style="--tc:${g.c}"><h3>${g.icon} ${g.name} <small>${items.length} Häuser</small></h3><div class="levels">${items.join("")}</div></div>`;
+    }
+    if (!force && $("levels").dataset.h === html) return;
+    $("levels").dataset.h = html;
+    $("levels").innerHTML = html;
     $("levels").querySelectorAll("[data-k]").forEach((el) => (el.onclick = () => openStep(el.dataset.k)));
     watchReveal($("levels"));
   }
@@ -576,18 +1018,25 @@
     const age = Date.now() - (data.updated || 0);
     const asleep = age > SLEEP_AFTER;
     $("dot").className = "dot " + (asleep ? "sleep" : "live");
-    $("status").textContent = asleep ? "Die Stadt schläft · Stand " + ago(data.updated) : "Stadt ist wach · aktualisiert " + ago(data.updated);
+    $("status").textContent = asleep ? "Stadt schläft · " + ago(data.updated) : "LIVE · aktualisiert " + ago(data.updated);
     $("sleepNote").classList.toggle("show", asleep);
     $("cityTime").textContent = data.updated ? "Stand " + new Date(data.updated).toLocaleString("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) + " Uhr" : "";
   }
 
+  let first = true;
   function render() {
     if (!data || !Array.isArray(data.houses)) return;
-    renderStatus(); renderStats(); renderShowcase(); renderRank(); renderFeed(); renderLevels();
+    renderStatus(); renderStats(); renderShowcase(); renderRank(); renderFeed(); renderParade();
+    if (first) renderGroups();
+    renderLevels();
     watchReveal(document);
-    if (!rudiStarted) { rudiStarted = true; setTimeout(rudiNext, 1800); }
-    const q = $("q").value.trim();
-    if (q) renderMe(q); else if (me) { $("q").value = me; renderMe(me); }
+    if (!rudiStarted) { rudiStarted = true; setTimeout(rudiNext, 2200); }
+    if (first) {
+      first = false;
+      const q = $("q").value.trim();
+      if (q) renderMe(q); else if (me) { $("q").value = me; renderMe(me); }
+    }
+    $("rQuote").innerHTML = rQuote();
   }
 
   // ---------- Suche mit Vorschlägen ----------
@@ -613,27 +1062,30 @@
       items.forEach((b, i) => b.classList.toggle("sel", i === sel));
     } else if (e.key === "Enter" && sel >= 0) { e.preventDefault(); items[sel].onmousedown(e); }
   });
-  $("form").addEventListener("submit", (e) => { e.preventDefault(); $("suggest").style.display = "none"; if (data) renderMe($("q").value.trim().replace(/^@/, "")); });
+  $("form").addEventListener("submit", (e) => { e.preventDefault(); $("suggest").style.display = "none"; $("q").blur(); if (data) renderMe($("q").value.trim().replace(/^@/, "")); });
   $("filter").addEventListener("input", renderRank);
   $("more").onclick = () => { showAll = !showAll; renderRank(); };
+
+  // ---------- Fragen aufklappen ----------
+  document.querySelectorAll(".qa button").forEach((b) => (b.onclick = () => {
+    const qa = b.parentElement, open = !qa.classList.contains("open");
+    document.querySelectorAll(".qa.open").forEach((x) => x !== qa && x.classList.remove("open"));
+    qa.classList.toggle("open", open);
+  }));
 
   // ---------- Einblenden beim Scrollen (runter und hoch) ----------
   const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
     for (const e of entries) {
       if (e.isIntersecting) { e.target.classList.add("in"); e.target.classList.remove("up"); }
-      else { e.target.classList.remove("in"); e.target.classList.toggle("up", e.boundingClientRect.top < 0); }
+      else if (e.rootBounds) { e.target.classList.remove("in"); e.target.classList.toggle("up", e.boundingClientRect.top < 0); }
     }
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
-  let revealReady = false;
-  setTimeout(() => (revealReady = true), 2500);
   function watchReveal(root) {
-    const sel = "main section h2, .stat, .showcase, .how .card, .grid2 > div > .card, .lv";
-    root.querySelectorAll(sel).forEach((el, i) => {
+    const sel = "section > h2, .stat, .showcase, .twocol .card, .lv, .step, .qa, .rcard, .podium + section .card";
+    root.querySelectorAll(sel).forEach((el) => {
       if (el.dataset.rv) return;
       el.dataset.rv = 1;
       el.classList.add("reveal");
-      // später neu gezeichnete Kacheln (Daten-Update) nicht nochmal einfliegen lassen, wenn sie schon sichtbar sind
-      if (revealReady) { const r = el.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) el.classList.add("in"); }
       if (!el.style.getPropertyValue("--d") && el.parentElement) {
         const idx = [...el.parentElement.children].indexOf(el);
         el.style.setProperty("--d", (Math.min(idx, 6) * 0.07) + "s");
@@ -641,35 +1093,44 @@
       if (io) io.observe(el); else el.classList.add("in");
     });
   }
+  watchReveal(document);
 
   // ---------- Rizzler Rüdiger erzählt Tipps ----------
   let rudiStarted = false, rudiI = 0, rudiTimer = null, typeT = null, rudiOff = false;
   try { rudiOff = sessionStorage.getItem("rudi-off") === "1"; } catch (e) {}
   function rudiLines() {
-    const L = ["Yo! Ich bin <b>Rizzler Rüdiger</b>, Bürgermeister von Sigmahausen. Such oben deinen TikTok-Namen!"];
+    const L = [["Yo! Ich bin <b>Rizzler Rüdiger</b>, Bürgermeister von Sigmahausen. Such deinen TikTok-Namen und check dein Haus!", "start"]];
     if (data) {
       const c = data.city || {}, top = data.houses[0];
-      if (top) L.push(`<b>@${esc(top.n)}</b> führt gerade mit <b>${fmt(top.xp)} XP</b>. Wer holt sich Platz 1?`);
-      if (c.likesPer) L.push(`Noch <b>${fmt(Math.max(0, c.likesPer - c.likes))} Likes</b> bis zur Atombombe – dann gibt's ein Gratis-Upgrade!`);
-      if (c.count != null) L.push(`Schon <b>${fmt(c.count)} Häuser</b> in Sigmahausen. Schreib im LIVE <b>haus</b> in den Chat und dein Zelt kommt dazu!`);
+      if (top) L.push([`<b>@${esc(top.n)}</b> führt gerade mit <b>${fmt(top.xp)} XP</b>. Wer holt sich Platz 1?`, "rang"]);
+      if (c.likesPer) L.push([`Noch <b>${fmt(Math.max(0, c.likesPer - c.likes))} Likes</b> bis zur Atombombe – dann gibt's ein Gratis-Upgrade!`, "mit"]);
+      if (c.count != null) L.push([`Schon <b>${fmt(c.count)} Häuser</b> in Sigmahausen. Schreib im LIVE <b>haus</b> in den Chat und dein Zelt kommt dazu!`, "mit"]);
+      const left = raceLeft();
+      if (left != null && left > 0 && Date.now() - (data.updated || 0) < SLEEP_AFTER) L.push([`Das nächste <b>Kart-Rennen</b> startet in ${Math.ceil(left / 60)} Min. Schreib dann <b>rennen</b> in den Chat!`, "mit"]);
       const mine = me ? rankOf(me) : null;
-      if (mine) { const nx = nextLevel(mine.h); L.push(nx ? `Hey <b>@${esc(mine.h.n)}</b>, dir fehlen nur noch <b>${fmt(Math.max(0, nx.to - mine.h.xp))} XP</b> bis zur ${esc(nx.name)}!` : `<b>@${esc(mine.h.n)}</b>, du hast das größte Haus! Absolutes Sigma-Verhalten.`); }
+      if (mine) { const nx = nextLevel(mine.h); L.push([nx ? `Hey <b>@${esc(mine.h.n)}</b>, dir fehlen nur noch <b>${fmt(Math.max(0, nx.to - mine.h.xp))} XP</b> bis zur ${esc(nx.name)}. Grindset!` : `<b>@${esc(mine.h.n)}</b>, du hast das größte Haus! Absolutes Sigma-Verhalten.`, "start"]); }
     }
-    L.push("Alle 10 Minuten gibt's ein <b>Kart-Rennen</b>. Schreib <b>rennen</b> in den Chat!");
-    L.push("Tipp unten auf ein Haus, dann siehst du es in groß. Die teuren glänzen extra!");
-    L.push("Ganz oben wartet die <b>VIP-Welt</b>. Der Galaxie-Thron ist pure Aura.");
+    L.push(["Unten in der Leiste findest du alles: <b>Rangliste</b>, <b>Häuser</b>, <b>Mitmachen</b> und <b>Fragen</b>.", ""]);
+    L.push(["Im Bereich <b>Häuser</b> siehst du alle 36 Häuser. Die teuren glänzen extra – pure Aura!", "haus"]);
+    L.push(["Ganz oben wartet die <b>VIP-Welt</b>. Der Galaxie-Thron ist Main-Character-Energie.", "haus"]);
     return L;
   }
-  function rudiSay(html) {
+  const GOLBL = { start: "Zum Start", rang: "Zur Rangliste", haus: "Häuser ansehen", mit: "So geht's", faq: "Zu den Fragen" };
+  function rudiSay([html, target]) {
     const bub = $("rudiBub"), txt = $("rudiTxt"), box = $("rudi");
     bub.classList.remove("hide"); box.classList.add("talk");
     const plain = html.replace(/<[^>]+>/g, "");
+    const link = target && target !== cur ? `<br><a class="go" data-go="${target}">${GOLBL[target]} →</a>` : "";
     let i = 0; clearInterval(typeT);
     typeT = setInterval(() => {
       i += 2;
-      if (i >= plain.length) { clearInterval(typeT); txt.innerHTML = html; box.classList.remove("talk"); return; }
+      if (i >= plain.length) {
+        clearInterval(typeT); txt.innerHTML = html + link; box.classList.remove("talk");
+        const a = txt.querySelector("a.go"); if (a) a.onclick = () => go(a.dataset.go);
+        return;
+      }
       txt.textContent = plain.slice(0, i);
-    }, 28);
+    }, 26);
   }
   function rudiNext() {
     if (rudiOff) return;
@@ -678,16 +1139,25 @@
     clearTimeout(rudiTimer);
     // am Handy nicht dauerhaft über dem Inhalt: nach ein paar Sekunden ausblenden
     if (matchMedia("(max-width: 760px)").matches) {
-      rudiTimer = setTimeout(() => { $("rudiBub").classList.add("hide"); rudiTimer = setTimeout(rudiNext, 22000); }, 7000);
-    } else rudiTimer = setTimeout(rudiNext, 9000);
+      rudiTimer = setTimeout(() => { $("rudiBub").classList.add("hide"); rudiTimer = setTimeout(rudiNext, 24000); }, 8000);
+    } else rudiTimer = setTimeout(rudiNext, 10000);
   }
+  const QUOTES = ["„In Sigmahausen wohnt nur, wer Aura hat. Also alle.“", "„Grindset an, Zelt aufbauen, Stadtkrone holen. So einfach.“", "„Ein Like ist gut. Zweitausendfünfhundert sind eine Atombombe.“", "„Ich regiere mit Rizz, nicht mit Gesetzen.“", "„No cap: Die Goldene Stadtkrone glänzt besser als jede Jawline.“"];
+  let qi = 0;
+  const rQuote = () => QUOTES[qi % QUOTES.length];
+  setInterval(() => { qi++; const q = $("rQuote"); if (q) { q.style.opacity = 0; setTimeout(() => { q.innerHTML = rQuote(); q.style.opacity = 1; }, 300); } }, 6000);
+  $("rQuote").style.transition = "opacity .3s";
   $("rudiAv").onclick = () => { rudiOff = false; try { sessionStorage.removeItem("rudi-off"); } catch (e) {} rudiNext(); };
   $("rudiX").onclick = (e) => { e.stopPropagation(); rudiOff = true; try { sessionStorage.setItem("rudi-off", "1"); } catch (e2) {}
     clearTimeout(rudiTimer); clearInterval(typeT); $("rudiBub").classList.add("hide"); $("rudi").classList.remove("talk"); };
 
+  go(fromHash(), { force: true, noHash: true });
+  requestAnimationFrame(moveGlider);
+  setTimeout(moveGlider, 900);
   load();
   setInterval(load, 90 * 1000);          // alle 90 s neu laden (GitHub erlaubt 60 Abrufe pro Stunde)
   setInterval(() => data && (renderStatus(), renderFeed()), 30 * 1000);
+  setInterval(() => data && renderNext(), 1000);
 })();
 </script>
 </body>
