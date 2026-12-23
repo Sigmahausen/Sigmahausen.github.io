@@ -319,6 +319,39 @@
   .qa .ans p { margin: 0; padding: 0 18px 16px 60px; color: var(--muted); line-height: 1.6; }
   @media (max-width: 600px) { .qa .ans p { padding-left: 18px; } }
 
+  /* ================= Tages-Serie ================= */
+  .sk-me { position: relative; overflow: hidden; }
+  .sk-me::before { content: ""; position: absolute; inset: 0; background: radial-gradient(420px 240px at 12% 40%, rgba(255,106,26,.28), transparent 70%); pointer-events: none; }
+  .sk-top { display: flex; align-items: center; gap: 20px; position: relative; }
+  .flame { position: relative; width: 104px; height: 112px; flex: none; display: grid; place-items: center; }
+  .flame svg { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 90%; animation: flick 1.6s ease-in-out infinite; filter: drop-shadow(0 0 16px rgba(255,120,20,.7)); }
+  .flame.off svg { filter: grayscale(1) brightness(.6); animation: none; }
+  .flame b { position: relative; margin-top: 34px; font-size: 32px; font-weight: 950; color: #fff; text-shadow: 0 2px 6px rgba(120,30,0,.9); font-variant-numeric: tabular-nums; }
+  @keyframes flick { 0%, 100% { transform: scale(1) rotate(-1deg); } 30% { transform: scale(1.04, .97) rotate(1.5deg); } 60% { transform: scale(.97, 1.05) rotate(-2deg); } }
+  .sk-t { font-size: 24px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+  .sk-s { color: var(--muted); margin-top: 4px; }
+  .sk-s b { color: var(--text); }
+  .sk-form { display: flex; gap: 8px; margin-top: 16px; position: relative; }
+  .sk-form input { flex: 1; min-width: 0; margin: 0; }
+  .sk-form .btn { padding: 0 18px; border-radius: 12px; }
+  .sk-msg { margin-top: 10px; color: var(--gold); position: relative; }
+  .sk-msg:empty { display: none; }
+  .goals { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 10px; }
+  .gl { position: relative; text-align: center; padding: 16px 8px 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); overflow: hidden; }
+  .gl .gd { font-size: 13px; font-weight: 800; color: var(--muted); }
+  .gl .gx { font-size: 24px; font-weight: 950; color: var(--gold); line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .gl .gn { font-size: 12.5px; color: var(--muted); }
+  .gl.done { border-color: rgba(74,222,128,.5); background: rgba(74,222,128,.1); } .gl.done .gx, .gl.done .gn { color: var(--green); }
+  .gl.next { border-color: var(--orange); box-shadow: 0 0 0 2px rgba(255,122,0,.35), 0 12px 26px -12px var(--orange); } .gl.next .gn { color: var(--text); font-weight: 700; }
+  .sk-note { margin: 14px 0 0; color: var(--muted); }
+  .sk-note b { color: var(--text); }
+  .rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+  .rules h3 { margin: 0 0 4px; font-size: 16.5px; } .rules p { margin: 0; color: var(--muted); }
+  .chip.fire { border-color: rgba(255,122,0,.55); color: #ffa04d; }
+  @media (max-width: 420px) { .top.wrap { padding: 10px 12px; gap: 8px; } .logo { font-size: 14.5px; gap: 7px; } .right { gap: 7px; } .social { gap: 5px; } .social a { width: 32px; height: 32px; } }
+  @media (max-width: 760px) { #skRank .row { gap: 8px; padding: 8px; } #skRank .rk { width: 22px; } .sk-top { gap: 14px; } .flame { width: 84px; height: 92px; } .flame b { font-size: 26px; margin-top: 28px; } .sk-t { font-size: 20px; }
+    .goals { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; } .gl { padding: 11px 3px 10px; border-radius: 13px; } .gl .gx { font-size: 18px; } .gl .gd, .gl .gn { font-size: 11px; } }
+
   /* ================= Fußzeile ================= */
   footer { color: var(--muted); font-size: 13.5px; padding: 40px 0 calc(var(--dock) + 120px); text-align: center; border-top: 1px solid var(--line); margin-top: 40px; }
   .legal { margin-top: 12px; font-size: 12px; opacity: .7; max-width: 640px; margin-left: auto; margin-right: auto; }
@@ -329,7 +362,7 @@
     background: rgba(18,22,32,.72); backdrop-filter: blur(18px) saturate(1.5); -webkit-backdrop-filter: blur(18px) saturate(1.5); border: 1px solid rgba(255,255,255,.1);
     box-shadow: 0 18px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); animation: dockIn .8s .3s var(--spring) both; }
   @keyframes dockIn { from { transform: translate(-50%, 140%); } }
-  .dock button { position: relative; z-index: 1; width: min(76px, 18.4vw); padding: 8px 0 7px; border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  .dock button { position: relative; z-index: 1; width: min(76px, 15.3vw); padding: 8px 0 7px; border: 0; background: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     font-size: 11px; font-weight: 700; letter-spacing: .02em; border-radius: 18px; transition: color .25s; overflow: hidden; }
   .dock button svg { width: 24px; height: 24px; transition: transform .45s var(--spring); }
   .dock button:hover { color: var(--text); }
@@ -416,10 +449,15 @@
     .rudi { right: 8px; }
     .rudi-av { width: 70px; } .rudi-pic { width: 56px; height: 56px; border-width: 2px; } .rudi-tag { font-size: 8.5px; padding: 2px 3px; } .rudi-tag small { display: none; }
     .rudi-bub { max-width: 210px; font-size: 13.5px; margin-bottom: 26px; }
-    .dock button { font-size: 10px; } .dock button svg { width: 22px; height: 22px; }
+    .dock button { font-size: 9.5px; letter-spacing: -.01em; } .dock button svg { width: 22px; height: 22px; }
     .parade .ph { width: 84px; height: 84px; }
-    .lv .hx, .lv .hx img { height: 90px; }
-    .levels { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); }
+    .levels { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .lv { padding: 8px 5px 8px; border-radius: 13px; }
+    .lv .hx, .lv .hx img { height: 68px; }
+    .lv .num { top: 5px; left: 5px; min-width: 20px; height: 18px; padding: 0 4px; font-size: 10.5px; border-radius: 6px; }
+    .lv b { font-size: 11.5px; margin-top: 4px; hyphens: auto; overflow-wrap: anywhere; }
+    .lv span { font-size: 10.5px; }
+    .lv.mine::before { font-size: 7px; top: 6px; right: -30px; padding: 1px 28px; }
     .tabs2 { top: 53px; }
     .hero { padding-top: 30px; } .hero .kicker { font-size: 10.5px; letter-spacing: .05em; }
     .hero p.lead { font-size: 15.5px; }
@@ -524,6 +562,33 @@
     </section>
   </div>
 
+  <!-- ============ TAGES-SERIE ============ -->
+  <div class="view" id="v-serie" data-tab="serie">
+    <div class="vhead" style="--a1:#ff7a00;--a2:#ff3d3d"><div class="vi">🔥</div><div><h1>Tages-Serie</h1><p>Schau in jedem LIVE vorbei und sammle gratis Bonus-XP.</p></div></div>
+    <div class="card sk-me">
+      <div class="sk-top" id="skTop"></div>
+      <form class="sk-form" id="skForm" autocomplete="off"><input class="filter" id="skQ" placeholder="Dein TikTok-Name" aria-label="TikTok-Name für die Serie"><button class="btn" type="submit">Zeigen</button></form>
+      <div class="sk-msg" id="skMsg"></div>
+    </div>
+    <section>
+      <h2>🎯 Ziele</h2>
+      <div class="goals" id="goals"></div>
+      <p class="sk-note" id="skNote"></p>
+    </section>
+    <section>
+      <h2>🏅 Längste Serien</h2>
+      <div class="card"><div class="rlist" id="skRank"></div></div>
+    </section>
+    <section>
+      <h2>📖 So zählt ein Tag</h2>
+      <div class="rules">
+        <div class="card"><h3>👋 Einfach da sein</h3><p>Komm ins LIVE und schreib etwas oder gib ein Like. Du brauchst ein Haus, also schreib beim ersten Mal <span class="kw">haus</span> in den Chat.</p></div>
+        <div class="card"><h3>📅 Nur LIVE-Tage zählen</h3><p>Sind wir an einem Tag nicht live, passiert deiner Serie nichts. Ein LIVE über Mitternacht zählt als ein Tag.</p></div>
+        <div class="card"><h3>🛟 Einmal verpasst ist okay</h3><p>Fehlst du bei einem LIVE-Tag, bleibt deine Serie stehen. Erst wenn du zwei hintereinander verpasst, fängst du wieder bei Tag 1 an.</p></div>
+      </div>
+    </section>
+  </div>
+
   <!-- ============ HÄUSER ============ -->
   <div class="view" id="v-haus" data-tab="haus">
     <div class="vhead" style="--a1:#4ade80;--a2:#1f9d5b"><div class="vi">🏘️</div><div><h1>Alle Häuser</h1><p>31 Stufen in der Stadt + 5 VIP-Villen. Tipp auf ein Haus, um es groß zu sehen.</p></div></div>
@@ -538,6 +603,7 @@
       <div class="step" style="--sc:#9aa4b2"><div class="sn">⛺</div><div class="card sb"><h3>Eigenes Zelt <span class="tag">GRATIS</span></h3><p>Schreib im LIVE einfach <span class="kw">haus</span> in den Chat, folg dem Kanal oder gib 50 Likes – dann zieht dein Zelt in die Stadt.</p></div></div>
       <div class="step" style="--sc:#ffb000"><div class="sn">🎁</div><div class="card sb"><h3>Haus vergrößern <span class="tag">XP</span></h3><p>Jedes Geschenk bringt XP für dein Haus. Mit genug XP wird automatisch die nächste Stufe gebaut – live vor allen Zuschauern.</p></div></div>
       <div class="step" style="--sc:#4ade80"><div class="sn">🏁</div><div class="card sb"><h3>Kart-Rennen <span class="tag">ALLE 10 MIN</span></h3><p>Schreib <span class="kw">rennen</span> in den Chat, wenn das Rennen startet. Der Sieger bekommt ein Gratis-Upgrade.</p></div></div>
+      <div class="step" style="--sc:#ff4d4d"><div class="sn">🥊</div><div class="card sb"><h3>Haus-Duell <span class="tag">ZWISCHEN DEN RENNEN</span></h3><p>Zwei aktive Zuschauer steigen für 2 Minuten in den Boxring. Der Chat stimmt mit <span class="kw">1</span> oder <span class="kw">2</span> ab, jede Stimme ist ein Punkt. Der Sieger bekommt 25 XP. Schreib <span class="kw">duell</span>, wenn du dabei sein willst.</p></div></div>
       <div class="step" style="--sc:#ff5a5f"><div class="sn">☢️</div><div class="card sb"><h3>Atombombe <span class="tag">2.500 LIKES</span></h3><p>Bei jeweils 2.500 Likes fällt die Bombe – und ein aktiver Zuschauer gewinnt ein Gratis-Upgrade.</p></div></div>
       <div class="step" style="--sc:#ffd24a"><div class="sn">👑</div><div class="card sb"><h3>Vizebürgermeister <span class="tag">PLATZ 1</span></h3><p>Wer die meisten XP hat, wird Vizebürgermeister und bekommt eine eigene Statue im Stadtzentrum.</p></div></div>
       <div class="step" style="--sc:#c77dff"><div class="sn">💎</div><div class="card sb"><h3>VIP-Welt <span class="tag">AB 5.000 XP</span></h3><p>Nach dem höchsten Haus fliegt die Kamera durchs Portal in die VIP-Welt mit riesigen Villen.</p></div></div>
@@ -560,10 +626,10 @@
       <div class="faq" id="faq">
         <div class="qa"><button><span class="qi">🔎</span>Ich finde meinen Namen nicht.<span class="chev">▾</span></button><div class="ans"><div><p>Gib deinen TikTok-Namen ohne @ ein, so wie er in deinem Profil steht. Neue Häuser tauchen hier kurz nach dem Einzug auf – schreib im LIVE <b>haus</b> in den Chat, falls du noch keins hast.</p></div></div></div>
         <div class="qa"><button><span class="qi">⚡</span>Wie aktuell ist die Seite?<span class="chev">▾</span></button><div class="ans"><div><p>Ziemlich aktuell: Die Zahlen kommen direkt aus dem Spiel und werden während des LIVEs etwa jede Minute neu hochgeladen. Die Seite lädt sie von selbst nach.</p></div></div></div>
-        <div class="qa"><button><span class="qi">⬆️</span>Wie bekomme ich ein größeres Haus?<span class="chev">▾</span></button><div class="ans"><div><p>Mit Geschenken sammelst du XP. Sind genug XP zusammen, wird automatisch die nächste Hausstufe gebaut. Gratis-Upgrades gibt es beim Kart-Rennen und bei der Atombombe.</p></div></div></div>
+        <div class="qa"><button><span class="qi">⬆️</span>Wie bekomme ich ein größeres Haus?<span class="chev">▾</span></button><div class="ans"><div><p>Mit Geschenken sammelst du XP. Sind genug XP zusammen, wird automatisch die nächste Hausstufe gebaut. Gratis-Upgrades gibt es beim Kart-Rennen und bei der Atombombe. Und für deine Tages-Serie bekommst du Bonus-XP, ganz ohne Geschenk.</p></div></div></div>
         <div class="qa"><button><span class="qi">💎</span>Was ist die VIP-Welt?<span class="chev">▾</span></button><div class="ans"><div><p>Wer das höchste Haus der Stadt (Goldene Stadtkrone) überholt, zieht in die VIP-Welt um. Dort gibt es fünf riesige Villen – ganz oben wartet der Galaxie-Thron.</p></div></div></div>
         <div class="qa"><button><span class="qi">🤖</span>Ist Rüdiger echt?<span class="chev">▾</span></button><div class="ans"><div><p>Nein – Rüdiger ist eine KI-Figur. Seine Stimme ist KI-generiert und er reagiert automatisch auf das, was im LIVE passiert.</p></div></div></div>
-        <div class="qa"><button><span class="qi">🔒</span>Datenschutz<span class="chev">▾</span></button><div class="ans"><div><p>Diese Seite setzt keine Cookies und nutzt keine Tracker. Tippst du auf „Merken“, speichert nur dein eigenes Gerät, welches Haus deins ist – mit „Vergessen“ ist es wieder weg. Die Seite liegt bei GitHub Pages, die Stadtdaten werden von GitHub geladen; dabei wird technisch deine IP-Adresse verarbeitet. Gezeigt werden nur TikTok-Name, Haus, Stufe und XP – unpassende Namen werden ausgeblendet.</p></div></div></div>
+        <div class="qa"><button><span class="qi">🔒</span>Datenschutz<span class="chev">▾</span></button><div class="ans"><div><p>Diese Seite setzt keine Cookies und nutzt keine Tracker. Tippst du auf „Merken“, speichert nur dein eigenes Gerät, welches Haus deins ist – mit „Vergessen“ ist es wieder weg. Die Seite liegt bei GitHub Pages, die Stadtdaten werden von GitHub geladen; dabei wird technisch deine IP-Adresse verarbeitet. Gezeigt werden nur TikTok-Name, Haus, Stufe, XP und Tages-Serie – unpassende Namen werden ausgeblendet.</p></div></div></div>
       </div>
     </section>
   </div>
@@ -571,7 +637,7 @@
 
 <footer>
   <div class="wrap">
-    Sigmahausen läuft im TikTok-LIVE<span id="tt"></span>. Angezeigt werden nur TikTok-Name, Haus, Stufe und XP. Unpassende Namen werden ausgeblendet.
+    Sigmahausen läuft im TikTok-LIVE<span id="tt"></span>. Angezeigt werden nur TikTok-Name, Haus, Stufe, XP und Tages-Serie. Unpassende Namen werden ausgeblendet.
     <div class="legal">SIGMAHAUSEN ist ein Fan-Projekt auf Basis von Minecraft. Kein offizielles Minecraft-Produkt – nicht von Mojang oder Microsoft genehmigt und nicht mit ihnen verbunden.</div>
   </div>
 </footer>
@@ -580,6 +646,7 @@
   <i class="glider" id="glider"></i>
   <button data-go="start" style="--tc:#ffb000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Start</button>
   <button data-go="rang" style="--tc:#ffd24a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Rangliste</button>
+  <button data-go="serie" style="--tc:#ff7a00"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 3.2 5.5 5.2 5.5 10.2A5.6 5.6 0 0 1 12 19a5.6 5.6 0 0 1-5.500-5.800C6.500 10.800 8 9.600 8.600 8c1 .7 1.500 1.500 1.700 2.500C11.700 8.500 12.200 6 12 3z"/></svg>Serie</button>
   <button data-go="haus" style="--tc:#4ade80"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21h20"/><path d="M4 21V11l5-4 5 4v10"/><path d="M14 21V7l4-3 4 3v14"/><path d="M8 15h2"/></svg>Häuser</button>
   <button data-go="mit" style="--tc:#5ab0ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="13.5" r=".6" fill="currentColor"/></svg>Mitmachen</button>
   <button data-go="faq" style="--tc:#c77dff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M10 10a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 15.5h.01"/></svg>Fragen</button>
@@ -658,8 +725,8 @@
   addEventListener("scroll", () => $("topbar").classList.toggle("scrolled", scrollY > 10), { passive: true });
 
   // ---------- Bereiche (Leiste unten) ----------
-  const TABS = ["start", "rang", "haus", "mit", "faq"];
-  const HASH = { start: "", rang: "rangliste", haus: "haeuser", mit: "mitmachen", faq: "fragen" };
+  const TABS = ["start", "rang", "serie", "haus", "mit", "faq"];
+  const HASH = { start: "", rang: "rangliste", serie: "serie", haus: "haeuser", mit: "mitmachen", faq: "fragen" };
   let cur = null;
   function moveGlider() {
     const b = $("dock").querySelector(`[data-go="${cur}"]`);
@@ -893,14 +960,15 @@
         <div><div class="me-name">@${esc(h.n)}</div><div class="me-house">${esc(h.h)}</div>
           <div class="chips"><span class="chip gold">Platz ${f.rank} von ${data.houses.length}</span>
           ${h.vip ? `<span class="chip vip">💎 VIP ${h.vip}</span>` : `<span class="chip">Stufe ${h.lv} von ${data.levels.length}</span>`}
+          ${h.s > 0 ? `<span class="chip fire">🔥 ${h.s} ${h.s === 1 ? "Tag" : "Tage"} Serie</span>` : ""}
           ${h.vice ? '<span class="chip gold">👑 Vizebürgermeister</span>' : ""}</div></div>
         <div class="me-actions">${saved ? '<button class="btn ghost" id="forget">Vergessen</button>' : '<button class="btn ghost" id="save">⭐ Merken</button>'}</div>
       </div>${bar}</div>${hx(imgOf(h), h.lv, h.vip, "", 'class="me-img" id="meImg"')}</div>`;
     $("meImg").onclick = () => openStep(h.vip ? "vip" + h.vip : "lv" + h.lv);
     setTimeout(() => box.querySelectorAll("[data-w]").forEach((el) => (el.style.width = el.dataset.w)), 200);
     const sv = $("save"), fg = $("forget");
-    if (sv) sv.onclick = () => { me = h.n; try { localStorage.setItem(LS, me); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); };
-    if (fg) fg.onclick = () => { me = null; try { localStorage.removeItem(LS); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); };
+    if (sv) sv.onclick = () => { me = h.n; try { localStorage.setItem(LS, me); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); skName = null; renderStreak(); };
+    if (fg) fg.onclick = () => { me = null; try { localStorage.removeItem(LS); } catch (e) {} renderMe(h.n); renderLevels(); renderRank(); skName = null; renderStreak(); };
   }
 
   let prevStats = {};
@@ -1028,7 +1096,7 @@
     if (!data || !Array.isArray(data.houses)) return;
     renderStatus(); renderStats(); renderShowcase(); renderRank(); renderFeed(); renderParade();
     if (first) renderGroups();
-    renderLevels();
+    renderLevels(); renderStreak();
     watchReveal(document);
     if (!rudiStarted) { rudiStarted = true; setTimeout(rudiNext, 2200); }
     if (first) {
@@ -1038,6 +1106,50 @@
     }
     $("rQuote").innerHTML = rQuote();
   }
+
+  // ---------- Tages-Serie ----------
+  const SK_DEFAULT = { every: 10, everyXp: 100, goals: [[2, 10], [3, 20], [5, 30], [7, 50], [14, 100], [21, 150], [30, 250]].map(([d, xp]) => ({ d, xp })) };
+  const FLAME = '<svg viewBox="0 0 64 70" aria-hidden="true"><path d="M33 2c2 13 23 21 23 42a24 24 0 0 1-48 1c0-11 6-17 10-25 5 3 7 7 8 12 6-8 9-18 7-30z" fill="#ff5a1f"/><path d="M34 24c1 8 13 13 13 25a15 15 0 0 1-30 0c0-7 4-10 6-15 4 2 5 5 5 8 4-5 6-11 6-18z" fill="#ffb02e"/></svg>';
+  const days = (n) => `${n} ${n === 1 ? "Tag" : "Tage"}`;
+  const setHtml = (el, html) => { if (el.dataset.h !== html) { el.dataset.h = html; el.innerHTML = html; } };
+  let skName = null;                       // hier gesuchter Name, sonst das gemerkte Haus
+  function renderStreak() {
+    if (!data) return;
+    const sk = data.streak || SK_DEFAULT, f = skName || me ? rankOf(skName || me, !!skName) : null, h = f && f.h, n = h ? h.s || 0 : 0;
+    const last = sk.goals[sk.goals.length - 1];
+    let next = sk.goals.find((g) => g.d > n);
+    if (!next) next = { d: last.d + (Math.floor((n - last.d) / sk.every) + 1) * sk.every, xp: sk.everyXp };
+    let title, sub;
+    if (!h) { title = "Wie lang ist deine Serie?"; sub = "Gib deinen TikTok-Namen ein, dann siehst du deine Tage und dein nächstes Ziel."; }
+    else {
+      title = n ? `@${esc(h.n)}: ${days(n)} in Folge` : `@${esc(h.n)} hat gerade keine Serie`;
+      sub = n ? `Noch <b>${days(next.d - n)}</b> bis zu <b>+${fmt(next.xp)} XP</b>.` : "Schau im nächsten LIVE vorbei, dann startet Tag 1.";
+      if (h.st === 1) sub += " Heute ist schon gezählt. ✅";
+      else if (h.st === 2 && n) sub += " Du hast einen LIVE-Tag verpasst. Sei beim nächsten dabei, sonst startet die Serie neu!";
+      else if (n && sk.live) sub += " Heute fehlst du noch!";
+      if (h.sb > n) sub += ` Dein Rekord: <b>${days(h.sb)}</b>.`;
+    }
+    setHtml($("skTop"), `<div class="flame ${n ? "" : "off"}">${FLAME}<b>${h ? n : "?"}</b></div><div><div class="sk-t">${title}</div><div class="sk-s">${sub}</div></div>`);
+    setHtml($("goals"), sk.goals.map((g) => {
+      const done = n >= g.d, nx = h && !done && g.d === next.d;
+      return `<div class="gl ${done ? "done" : nx ? "next" : ""}"><div class="gd">Tag ${g.d}</div><div class="gx">+${fmt(g.xp)}</div><div class="gn">${done ? "✅ geschafft" : nx ? "noch " + days(g.d - n) : "XP"}</div></div>`;
+    }).join("") + `<div class="gl ${h && n >= last.d ? "next" : ""}"><div class="gd">Danach</div><div class="gx">+${fmt(sk.everyXp)}</div><div class="gn">alle ${sk.every} Tage</div></div>`);
+    const sum = sk.goals.reduce((a, g) => a + g.xp, 0), lv = data.levels.filter((l) => l.xp <= sum).pop();
+    setHtml($("skNote"), `Bis Tag ${last.d} sind das zusammen <b>${fmt(sum)} XP</b>.${lv ? ` Damit wird aus deinem Zelt ganz ohne Geschenke Stufe ${lv.lv}: <b>${esc(lv.h)}</b>.` : ""}`);
+    const top = data.houses.filter((x) => x.s > 0).sort((a, b) => b.s - a.s || (b.sb || 0) - (a.sb || 0) || b.xp - a.xp).slice(0, 10);
+    setHtml($("skRank"), top.length ? top.map((x, i) => `<div class="row ${me && norm(me) === norm(x.n) ? "hl" : ""}" data-n="${esc(x.n)}" style="--i:${i}"><span class="rk">${i + 1}</span>${hx(imgOf(x), x.lv, x.vip, "th", 'loading="lazy"')}
+      <div class="mid"><div class="nm">${esc(x.n)}</div><div class="hs">Rekord: ${x.sb || x.s}</div></div><span class="xp">🔥 ${x.s} <small>${x.s === 1 ? "Tag" : "Tage"}</small></span></div>`).join("")
+      : `<div class="empty">Noch keine Serien. Sei im nächsten LIVE dabei und starte die erste!</div>`);
+    $("skRank").querySelectorAll(".row").forEach((el) => (el.onclick = () => { skName = el.dataset.n; $("skMsg").textContent = ""; renderStreak(); window.scrollTo({ top: 0, behavior: "smooth" }); }));
+  }
+  $("skForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const q = $("skQ").value.trim().replace(/^@/, "");
+    if (!data || !q) return;
+    $("skQ").blur();
+    if (rankOf(q, true)) { skName = q; $("skMsg").textContent = ""; } else $("skMsg").textContent = `@${q} hat noch kein Haus. Schreib im LIVE „haus“ in den Chat, dann startet deine Serie.`;
+    renderStreak();
+  });
 
   // ---------- Suche mit Vorschlägen ----------
   let sel = -1;
@@ -1081,7 +1193,7 @@
     }
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
   function watchReveal(root) {
-    const sel = "section > h2, .stat, .showcase, .twocol .card, .lv, .step, .qa, .rcard, .podium + section .card";
+    const sel = "section > h2, .stat, .showcase, .twocol .card, .lv, .step, .qa, .rcard, .gl, .rules .card, .podium + section .card";
     root.querySelectorAll(sel).forEach((el) => {
       if (el.dataset.rv) return;
       el.dataset.rv = 1;
@@ -1110,12 +1222,13 @@
       const mine = me ? rankOf(me) : null;
       if (mine) { const nx = nextLevel(mine.h); L.push([nx ? `Hey <b>@${esc(mine.h.n)}</b>, dir fehlen nur noch <b>${fmt(Math.max(0, nx.to - mine.h.xp))} XP</b> bis zur ${esc(nx.name)}. Grindset!` : `<b>@${esc(mine.h.n)}</b>, du hast das größte Haus! Absolutes Sigma-Verhalten.`, "start"]); }
     }
-    L.push(["Unten in der Leiste findest du alles: <b>Rangliste</b>, <b>Häuser</b>, <b>Mitmachen</b> und <b>Fragen</b>.", ""]);
+    L.push(["Schau in jedem LIVE vorbei! An Tag 7 deiner <b>Serie</b> gibt's <b>50 XP</b> geschenkt. Absolutes W!", "serie"]);
+    L.push(["Unten in der Leiste findest du alles: <b>Rangliste</b>, <b>Serie</b>, <b>Häuser</b>, <b>Mitmachen</b> und <b>Fragen</b>.", ""]);
     L.push(["Im Bereich <b>Häuser</b> siehst du alle 36 Häuser. Die teuren glänzen extra – pure Aura!", "haus"]);
-    L.push(["Ganz oben wartet die <b>VIP-Welt</b>. Der Galaxie-Thron ist Main-Character-Energie.", "haus"]);
+    L.push(["Ganz oben wartet die <b>VIP-Welt</b>. Der Galaxie-Thron ist einfach Main Character.", "haus"]);
     return L;
   }
-  const GOLBL = { start: "Zum Start", rang: "Zur Rangliste", haus: "Häuser ansehen", mit: "So geht's", faq: "Zu den Fragen" };
+  const GOLBL = { start: "Zum Start", rang: "Zur Rangliste", serie: "Zur Tages-Serie", haus: "Häuser ansehen", mit: "So geht's", faq: "Zu den Fragen" };
   function rudiSay([html, target]) {
     const bub = $("rudiBub"), txt = $("rudiTxt"), box = $("rudi");
     bub.classList.remove("hide"); box.classList.add("talk");
