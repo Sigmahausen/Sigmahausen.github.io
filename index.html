@@ -590,7 +590,7 @@
 
   <!-- ============ HÄUSER ============ -->
   <div class="view" id="v-haus" data-tab="haus">
-    <div class="vhead" style="--a1:#4ade80;--a2:#1f9d5b"><div class="vi">🏘️</div><div><h1>Alle Häuser</h1><p>31 Stufen in der Stadt + 5 VIP-Villen. Tipp auf ein Haus, um es groß zu sehen.</p></div></div>
+    <div class="vhead" style="--a1:#4ade80;--a2:#1f9d5b"><div class="vi">🏘️</div><div><h1>Alle Häuser</h1><p>50 Häuser: 38 in der Stadt und 12 in der VIP-Welt. Tipp auf ein Haus, um es groß zu sehen.</p></div></div>
     <div class="tabs2" id="groups"></div>
     <div id="levels"></div>
   </div>
@@ -606,7 +606,7 @@
       <div class="step" style="--sc:#4ade80"><div class="sn">🏁</div><div class="card sb"><h3>Kart-Rennen <span class="tag">ALLE 10 MIN</span></h3><p>Schreib <span class="kw">rennen</span> in den Chat, wenn das Rennen startet. Der Sieger bekommt ein Gratis-Upgrade, Platz 2 bekommt 15 XP, Platz 3 bekommt 10 XP und alle anderen Angemeldeten 3 XP.</p></div></div>
       <div class="step" style="--sc:#ff4d4d"><div class="sn">🥊</div><div class="card sb"><h3>Haus-Duell <span class="tag">ZWISCHEN DEN RENNEN</span></h3><p>Zwei aktive Zuschauer steigen für 2 Minuten in den Boxring. Der Chat stimmt mit <span class="kw">rot</span> oder <span class="kw">blau</span> ab, jede Stimme ist ein Punkt. Einmal schreiben reicht. Geschenke der beiden Kämpfer zählen als Punkte mit. Der Sieger bekommt 25 XP, der andere 5 XP. Schreib <span class="kw">duell</span>, wenn du dabei sein willst.</p></div></div>
       <div class="step" style="--sc:#ffd24a"><div class="sn">👑</div><div class="card sb"><h3>Vizebürgermeister <span class="tag">PLATZ 1</span></h3><p>Wer die meisten XP hat, wird Vizebürgermeister und bekommt eine eigene Statue im Stadtzentrum.</p></div></div>
-      <div class="step" style="--sc:#c77dff"><div class="sn">💎</div><div class="card sb"><h3>VIP-Welt <span class="tag">AB 5.000 XP</span></h3><p>Nach dem höchsten Haus fliegt die Kamera durchs Portal in die VIP-Welt mit riesigen Villen.</p></div></div>
+      <div class="step" style="--sc:#c77dff"><div class="sn">💎</div><div class="card sb"><h3>VIP-Welt <span class="tag">AB 7.500 XP</span></h3><p>Nach dem höchsten Haus fliegt die Kamera durchs Portal in die VIP-Welt mit riesigen Villen.</p></div></div>
     </div>
   </div>
 
@@ -627,7 +627,7 @@
         <div class="qa"><button><span class="qi">🔎</span>Ich finde meinen Namen nicht.<span class="chev">▾</span></button><div class="ans"><div><p>Gib deinen TikTok-Namen ohne @ ein, so wie er in deinem Profil steht. Neue Häuser tauchen hier kurz nach dem Einzug auf – schreib im LIVE <b>haus</b> in den Chat, falls du noch keins hast.</p></div></div></div>
         <div class="qa"><button><span class="qi">⚡</span>Wie aktuell ist die Seite?<span class="chev">▾</span></button><div class="ans"><div><p>Ziemlich aktuell: Die Zahlen kommen direkt aus dem Spiel und werden während des LIVEs etwa jede Minute neu hochgeladen. Die Seite lädt sie von selbst nach.</p></div></div></div>
         <div class="qa"><button><span class="qi">⬆️</span>Wie bekomme ich ein größeres Haus?<span class="chev">▾</span></button><div class="ans"><div><p>Mit XP. Die gibt es im Kart-Rennen, im Haus-Duell, für jede Deko auf Stufe 5, für deine Tages-Serie und auch für Geschenke. Sind genug zusammen, wird automatisch die nächste Hausstufe gebaut. Wer ein Kart-Rennen gewinnt, bekommt ein Gratis-Upgrade.</p></div></div></div>
-        <div class="qa"><button><span class="qi">💎</span>Was ist die VIP-Welt?<span class="chev">▾</span></button><div class="ans"><div><p>Wer das höchste Haus der Stadt (Goldene Stadtkrone) überholt, zieht in die VIP-Welt um. Dort gibt es fünf riesige Villen – ganz oben wartet der Galaxie-Thron.</p></div></div></div>
+        <div class="qa"><button><span class="qi">💎</span>Was ist die VIP-Welt?<span class="chev">▾</span></button><div class="ans"><div><p>Wer das höchste Haus der Stadt (Goldene Stadtkrone) überholt, zieht in die VIP-Welt um. Dort gibt es zwölf riesige Villen – ganz oben wartet der Sigma-Olymp.</p></div></div></div>
         <div class="qa"><button><span class="qi">🤖</span>Ist Rüdiger echt?<span class="chev">▾</span></button><div class="ans"><div><p>Nein – Rüdiger ist eine KI-Figur. Seine Stimme ist KI-generiert und er reagiert automatisch auf das, was im LIVE passiert.</p></div></div></div>
         <div class="qa"><button><span class="qi">🔒</span>Datenschutz<span class="chev">▾</span></button><div class="ans"><div><p>Diese Seite setzt keine Cookies und nutzt keine Tracker. Tippst du auf „Merken“, speichert nur dein eigenes Gerät, welches Haus deins ist – mit „Vergessen“ ist es wieder weg. Die Seite liegt bei GitHub Pages, die Stadtdaten werden von GitHub geladen; dabei wird technisch deine IP-Adresse verarbeitet. Gezeigt werden nur TikTok-Name, Haus, Stufe, XP, Tages-Serie, Deko und Haustier – unpassende Namen werden ausgeblendet.</p></div></div></div>
       </div>
@@ -798,10 +798,10 @@
     }
   }
 
-  // Bilder der Häuser: houses/lv1.webp … lv31.webp, houses/vip1.webp … vip5.webp
-  const imgOf = (h) => h.vip > 0 ? `houses/vip${h.vip}.webp` : `houses/lv${h.lv}.webp`;
+  // Bilder der Häuser: houses/h1.webp … h38.webp, houses/v1.webp … v12.webp
+  const imgOf = (h) => h.vip > 0 ? `houses/v${h.vip}.webp` : `houses/h${h.lv}.webp`;
   // Stufe -> Effekt-Klasse: günstige Häuser schlicht, teure mit immer mehr Glanz
-  const tierOf = (lv, vip) => vip > 0 ? 5 : lv >= 28 ? 4 : lv >= 21 ? 3 : lv >= 13 ? 2 : lv >= 6 ? 1 : 0;
+  const tierOf = (lv, vip) => vip > 0 ? 5 : lv >= 34 ? 4 : lv >= 26 ? 3 : lv >= 16 ? 2 : lv >= 7 ? 1 : 0;
   const GROUPS = [
     { t: 0, name: "Einsteiger", icon: "⛺", c: "#9aa4b2" },
     { t: 1, name: "Aufsteiger", icon: "🏡", c: "#5ab0ff" },
@@ -822,10 +822,10 @@
     }
     return `<div class="hx t${t} ${cls}" style="--gc:${colorOf(lv, vip)}">${sp}<img src="${src}" alt="" ${attrs}></div>`;
   }
-  // alle Stufen als eine Liste (31 Häuser + 5 VIP) für das Großbild
+  // alle Stufen als eine Liste (38 Häuser + 12 VIP) für das Großbild
   function steps() {
-    return [...data.levels.map((l) => ({ key: "lv" + l.lv, img: `houses/lv${l.lv}.webp`, name: l.h, xp: l.xp, step: `Stufe ${l.lv} von ${data.levels.length}`, lv: l.lv, vip: 0 })),
-      ...data.vip.map((v) => ({ key: "vip" + v.v, img: `houses/vip${v.v}.webp`, name: v.h, xp: v.xp, step: `💎 VIP-Stufe ${v.v} von ${data.vip.length}`, lv: data.levels.length, vip: v.v }))];
+    return [...data.levels.map((l) => ({ key: "lv" + l.lv, img: `houses/h${l.lv}.webp`, name: l.h, xp: l.xp, step: `Stufe ${l.lv} von ${data.levels.length}`, lv: l.lv, vip: 0 })),
+      ...data.vip.map((v) => ({ key: "vip" + v.v, img: `houses/v${v.v}.webp`, name: v.h, xp: v.xp, step: `💎 VIP-Stufe ${v.v} von ${data.vip.length}`, lv: data.levels.length, vip: v.v }))];
   }
   let mIdx = 0;
   function openStep(key) {
@@ -908,7 +908,7 @@
     const top = data.vip.length ? data.vip[data.vip.length - 1] : null;
     const sg = $("showGoal");
     if (top) {
-      if (!sg.dataset.h) sg.dataset.h = sg.innerHTML = `<div class="lbl">💎 Das größte Ziel</div><div class="ttl">${esc(top.h)}</div><div class="sub">VIP-Stufe ${top.v} · ab ${fmt(top.xp)} XP</div>${hx(`houses/vip${top.v}.webp`, data.levels.length, top.v, "", 'loading="lazy"')}`;
+      if (!sg.dataset.h) sg.dataset.h = sg.innerHTML = `<div class="lbl">💎 Das größte Ziel</div><div class="ttl">${esc(top.h)}</div><div class="sub">VIP-Stufe ${top.v} · ab ${fmt(top.xp)} XP</div>${hx(`houses/v${top.v}.webp`, data.levels.length, top.v, "", 'loading="lazy"')}`;
       sg.onclick = () => openStep("vip" + top.v);
     }
   }
@@ -975,7 +975,7 @@
   let prevStats = {};
   function renderStats() {
     const c = data.city || {};
-    const best = c.highest > 31 ? "VIP " + (c.highest - 31) : "Stufe " + (c.highest || 0);
+    const best = c.highest > data.levels.length ? "VIP " + (c.highest - data.levels.length) : "Stufe " + (c.highest || 0);
     const num = (k, v) => `<b data-count="${v || 0}" data-from="${prevStats[k] ?? 0}">${fmt(prevStats[k] ?? 0)}</b>`;
     const tiles = [
       ["🏠", num("count", c.count), "Häuser", ""],
@@ -1064,8 +1064,8 @@
     for (const g of GROUPS) {
       if (group !== -1 && group !== g.t) continue;
       let items;
-      if (g.t === 5) items = data.vip.map((v, i) => card("vip" + v.v, `houses/vip${v.v}.webp`, data.levels.length, v.v, v.h, `ab ${fmt(v.xp)} XP`, "V" + v.v, "#c77dff", i));
-      else items = data.levels.filter((l) => tierOf(l.lv, 0) === g.t).map((l, i) => card("lv" + l.lv, `houses/lv${l.lv}.webp`, l.lv, 0, l.h, l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP", l.lv, l.c, i));
+      if (g.t === 5) items = data.vip.map((v, i) => card("vip" + v.v, `houses/v${v.v}.webp`, data.levels.length, v.v, v.h, `ab ${fmt(v.xp)} XP`, "V" + v.v, "#c77dff", i));
+      else items = data.levels.filter((l) => tierOf(l.lv, 0) === g.t).map((l, i) => card("lv" + l.lv, `houses/h${l.lv}.webp`, l.lv, 0, l.h, l.lv === 1 ? "gratis zum Einzug" : "ab " + fmt(l.xp) + " XP", l.lv, l.c, i));
       if (!items.length) continue;
       html += `<div class="tgroup" style="--tc:${g.c}"><h3>${g.icon} ${g.name} <small>${items.length} Häuser</small></h3><div class="levels">${items.join("")}</div></div>`;
     }
